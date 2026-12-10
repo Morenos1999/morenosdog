@@ -87,7 +87,40 @@ footer{background:linear-gradient(135deg,#1B3A3F,#10272B)}
 .dog img{display:block;width:100%;height:auto}
 @media (max-width:820px){.dog{max-width:230px;justify-self:start}}
 .btn.sm{padding:.55rem 1.1rem;font-size:.92rem;margin-top:.7rem;align-self:flex-start}
-#hotel .was{margin:0;color:var(--muted);font-size:.95rem}#hotel .was s{margin-right:.4rem}#hotel .hl{margin:.4rem 0 .6rem 1.1rem;font-size:.95rem}#hotel .card .btn{margin-top:auto}
+#hotel .hstay{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem 2.5rem;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.75rem;margin-top:1.5rem}
+#hotel .hkick{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--orange)}
+#hotel .hstay-main{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+#hotel .hstay-main p{margin:0;color:var(--muted)}
+#hotel .hbig{font:800 2.6rem Outfit,system-ui,sans-serif;color:var(--orange);letter-spacing:-.02em;line-height:1}
+#hotel .hbig small{font-size:.95rem;font-weight:600;color:var(--muted)}
+#hotel .hlist{list-style:none;margin:0;padding:0;align-self:center}
+#hotel .hlist li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.97rem}
+#hotel .hlist li:last-child{border-bottom:0}
+#hotel .hlist span{color:var(--muted)}
+#hotel .hlist b{white-space:nowrap}
+#hotel .hsub{font-size:1.5rem;margin:2.5rem 0 .2rem}
+#hotel .hsub span{color:var(--muted);font-weight:600;font-size:1.1rem}
+#hotel .hintro{margin:0 0 1rem;color:var(--muted)}
+#hotel .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+#hotel .hint{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:.3rem}
+#hotel .hint.best{border:2px solid var(--orange)}
+#hotel .hbadge{position:absolute;top:-12px;right:18px;background:var(--orange);color:#fff;font-weight:800;font-size:.75rem;border-radius:999px;padding:.25rem .75rem}
+#hotel .hint h4{margin:0;font-size:1.2rem}
+#hotel .hmeta{margin:0;font-weight:700;color:var(--orange);font-size:.92rem}
+#hotel .hwhen{margin:0;color:var(--muted);font-size:.95rem}
+#hotel .hfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.8rem}
+#hotel .hwas{text-decoration:line-through;color:var(--muted);font-size:.9rem;margin-right:.5rem}
+#hotel .hsave{font-size:.85rem;font-weight:700;color:#7ED6A6}
+#hotel .hprice{display:block;font:800 2rem Outfit,system-ui,sans-serif;color:var(--orange);letter-spacing:-.02em;line-height:1.1}
+#hotel .hinc{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.25rem}
+#hotel .hinc b{margin-right:.3rem}
+#hotel .hinc span{border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:.88rem;color:var(--muted)}
+#hotel .hfine{margin-top:.8rem}
+#hotel .hsteps{list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 0;padding:0}
+#hotel .hsteps li{counter-increment:h;display:flex;flex-direction:column;gap:.2rem;padding-left:2.6rem;position:relative}
+#hotel .hsteps li::before{content:counter(h);position:absolute;left:0;top:0;width:2rem;height:2rem;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center}
+#hotel .hsteps span{color:var(--muted);font-size:.93rem}
+@media(max-width:760px){#hotel .hstay,#hotel .hgrid,#hotel .hsteps{grid-template-columns:1fr}#hotel .hstay{padding:1.4rem}}
 .pk{margin-top:1.25rem;background:var(--surface);border:2px solid var(--orange);border-radius:18px;padding:1.5rem}
 .pk[hidden]{display:none}
 .pk h3{font-size:1.4rem;margin-bottom:.3rem}
@@ -401,32 +434,48 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
 <section id="hotel"><div class="wrap">
   <h2>Hotel sin jaulas</h2>
   <p class="lead">Abrimos el <b>15 de enero de 2027</b> en Guaynabo. Ya puedes separar tu fecha: solo hay <b>6 espacios por noche</b>.</p>
-  <div class="grid">
-    <div class="card"><h3>Hospedaje</h3><p>Duerme sin jaulas y de día juega en el daycare. Incluye el daycare del día.</p>
-      <div class="price">$40 <small>/ noche</small></div>
-      <ul class="hl"><li>Paquete de 7 noches: <b>$250</b></li><li>Segundo perrito de la familia: <b>$35</b> la noche</li><li>Miembro: <b>$35</b> · Miembro Plus: <b>$33</b></li><li>Feriados: +$10 la noche (mínimo 2 noches)</li><li>Recogido tarde o en domingo: +$15</li><li>Baño al salir: $20 · Medicinas: $5 por día</li></ul>
+  <div class="hstay">
+    <div class="hstay-main"><span class="hkick">Hospedaje</span>
+      <p>Duerme sin jaulas y de día juega en el daycare supervisado. El daycare del día está incluido.</p>
+      <b class="hbig">$40 <small>/ noche</small></b>
       <a class="btn sm" data-wa="Hola, quiero separar fecha en el Hotel sin jaulas de Moreno's. Fechas: " href="#" target="_blank" rel="noopener">Separar mi fecha</a></div>
-    <div class="card pop"><h3>Básico Internado</h3><p>8 clases · 7 noches. Lo dejas el lunes y lo recoges el lunes siguiente.</p>
-      <p class="was"><s>$1,080</s> Ahorras $181</p><div class="price">$899</div>
-      <a class="btn sm" data-wa="Hola, quiero separar el Básico Internado ($899) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
-    <div class="card"><h3>Básico Entre Semana</h3><p>8 clases · 6 noches. El fin de semana lo pasa en casa contigo. Lunes a viernes, y del lunes al miércoles siguiente.</p>
-      <p class="was"><s>$1,040</s> Ahorras $191</p><div class="price">$849</div>
-      <a class="btn sm" data-wa="Hola, quiero separar el Básico Entre Semana ($849) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
-    <div class="card pop"><h3>Intensivo Internado</h3><p>12 clases · 11 noches. Lo dejas el lunes y lo recoges el viernes de la semana siguiente.</p>
-      <p class="was"><s>$1,540</s> Ahorras $241</p><div class="price">$1,299</div>
-      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Internado ($1,299) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
-    <div class="card"><h3>Intensivo Entre Semana</h3><p>12 clases · 9 noches. El fin de semana lo pasa en casa contigo. Dos semanas de lunes a viernes, y el lunes y martes de la tercera.</p>
-      <p class="was"><s>$1,460</s> Ahorras $261</p><div class="price">$1,199</div>
-      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Entre Semana ($1,199) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
+    <ul class="hlist">
+      <li><span>Paquete de 7 noches</span><b>$250</b></li>
+      <li><span>Segundo perrito de la familia</span><b>$35 / noche</b></li>
+      <li><span>Miembro · Miembro Plus</span><b>$35 · $33</b></li>
+      <li><span>Feriados (mínimo 2 noches)</span><b>+$10 / noche</b></li>
+      <li><span>Recogido tarde o en domingo</span><b>+$15</b></li>
+      <li><span>Baño al salir · Medicinas</span><b>$20 · $5/día</b></li>
+    </ul>
   </div>
-  <p class="note" style="margin-top:1rem"><b>Todos los Internados incluyen:</b> entrenamiento diario, hotel, daycare, fotos y videos todos los días, baño al salir, certificado de graduación y una clase final con el dueño. El precio tachado es lo que cuesta por separado (paquete de entrenamiento en daycare + noches de hotel). El entrenamiento con clases ($600 y $800) es solo para quien trae a su perro a la clase.</p>
-  <div class="grid" style="margin-top:1rem">
-    <div class="card"><h3>1. Firma el contrato</h3><p>Antes de cualquier pago.</p></div>
-    <div class="card"><h3>2. Separa con el 50%</h3><p>El resto se paga el día que dejas a tu perrito.</p></div>
-    <div class="card"><h3>3. Evaluación GRATIS</h3><p>Es requisito antes de la primera noche. Si tu perrito no pasa, te devolvemos el depósito completo.</p></div>
-    <div class="card"><h3>Requisitos</h3><p>Vacunas al día con prueba (rabia, DHPP y Bordetella), mínimo 4 meses, protección contra pulgas y garrapatas. No se aceptan hembras en celo.</p></div>
+  <h3 class="hsub">Entrenamiento + Hotel <span>(Internado)</span></h3>
+  <p class="hintro">Tu perrito se queda con nosotros, entrena todos los días y regresa a casa educado.</p>
+  <div class="hgrid">
+    <div class="hint">
+      <h4>Básico Internado</h4><p class="hmeta">8 clases · 7 noches</p><p class="hwhen">Lo dejas el lunes y lo recoges el lunes siguiente.</p>
+      <div class="hfoot"><div><span class="hwas">$1,080</span><span class="hsave">Ahorras $181</span><b class="hprice">$899</b></div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Básico Internado ($899) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div></div>
+    <div class="hint">
+      <h4>Básico Entre Semana</h4><p class="hmeta">8 clases · 6 noches</p><p class="hwhen">Fin de semana en casa. Lunes a viernes, y lunes a miércoles de la semana siguiente.</p>
+      <div class="hfoot"><div><span class="hwas">$1,040</span><span class="hsave">Ahorras $191</span><b class="hprice">$849</b></div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Básico Entre Semana ($849) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div></div>
+    <div class="hint best"><span class="hbadge">Mejor valor</span>
+      <h4>Intensivo Internado</h4><p class="hmeta">12 clases · 11 noches</p><p class="hwhen">Lo dejas el lunes y lo recoges el viernes de la semana siguiente.</p>
+      <div class="hfoot"><div><span class="hwas">$1,540</span><span class="hsave">Ahorras $241</span><b class="hprice">$1,299</b></div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Internado ($1,299) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div></div>
+    <div class="hint">
+      <h4>Intensivo Entre Semana</h4><p class="hmeta">12 clases · 9 noches</p><p class="hwhen">Fin de semana en casa. Dos semanas de lunes a viernes, y lunes y martes de la tercera.</p>
+      <div class="hfoot"><div><span class="hwas">$1,460</span><span class="hsave">Ahorras $261</span><b class="hprice">$1,199</b></div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Entre Semana ($1,199) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div></div>
   </div>
-  <p class="note" style="margin-top:1rem">Si Moreno's mueve la fecha de apertura, escoges: te devolvemos todo o guardas tu espacio con el mismo precio. Si cancelas tú, el depósito no se devuelve.</p>
+  <div class="hinc"><b>Todos los Internados incluyen:</b><span>Entrenamiento diario</span><span>Hotel</span><span>Daycare</span><span>Fotos y videos diarios</span><span>Baño al salir</span><span>Certificado de graduación</span><span>Clase final con el dueño</span></div>
+  <p class="note hfine">El precio tachado es lo que cuesta por separado: el paquete de entrenamiento en daycare más las noches de hotel.</p>
+  <ol class="hsteps">
+    <li><b>Firma el contrato</b><span>Antes de cualquier pago.</span></li>
+    <li><b>Separa con el 50%</b><span>El resto se paga al dejar a tu perrito.</span></li>
+    <li><b>Evaluación gratis</b><span>Antes de la primera noche. Si no pasa, te devolvemos el depósito.</span></li>
+  </ol>
+  <p class="note hfine"><b>Requisitos:</b> vacunas al día con prueba (rabia, DHPP y Bordetella), mínimo 4 meses, protección contra pulgas y garrapatas. No se aceptan hembras en celo. Si Moreno's mueve la fecha de apertura, escoges entre el reembolso completo o guardar tu espacio con el mismo precio. Si cancelas tú, el depósito no se devuelve.</p>
 </div></section>
 
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Hotel sin jaulas</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span></div></div>
