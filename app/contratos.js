@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const VERSION = "2026-12-v4";
+  const VERSION = "2026-12-v5";
   const SB_URL = "https://izxrwlfppyhmixzgtszi.supabase.co";
   const SB_KEY = "sb_publishable_zlagmwExxroomeqSBvWAWA_OT2nouon";
   const NEGOCIO = "Moreno's Dog Training and More";
@@ -51,6 +51,9 @@
       `La oferta es solo para quien paga un depósito de ${money(200)} antes de la apertura del local de Moreno's. La fecha de comienzo se coordina con el Cliente después de la apertura. Si la apertura se atrasa, el espacio y el precio de oferta se mantienen.`);
     if (o.tipo === "orlando") serv.push(`Entrenamiento Intensivo en Orlando: 9 clases de 45 a 60 minutos, una por día, del viernes 11 al sábado 19 de diciembre de 2026 en Cypress Grove Park, con práctica en Vineland Premium Outlets. Enseña 4 comandos (sit, down, stay y heel) más entrenamiento para hacer sus necesidades. Valor regular ${money(1000)}; precio de oferta ${money(800)}.`,
       `El viaje a Orlando se confirma solo si se llega al mínimo de clientes. Moreno's confirmará o moverá la fecha a más tardar el viernes 4 de diciembre de 2026. Las clases que el Cliente no tome dentro de esas fechas se pierden y no se reembolsan.`);
+    if (o.tipo === "hotel") serv.push(`Hotel sin jaulas en el local de Moreno's. El perro duerme sin jaulas junto a otros perros evaluados, y de día está en el daycare supervisado (el daycare del día está incluido). Cupo máximo de 6 perros por noche. El hotel abre el 15 de enero de 2027.`);
+    if (o.tipo === "internado") serv.push(`Entrenamiento + Hotel (Internado) ${o.paquete === "intensivo" ? "Intensivo de 12 clases" : "Básico de 8 clases"}: el perro se queda en el hotel sin jaulas de Moreno's, entrena todos los días y está en el daycare supervisado durante el día. Incluye fotos y videos diarios, baño al salir, certificado de graduación y una clase final con el Cliente. En la modalidad Entre Semana el perro pasa los fines de semana en casa con el Cliente, que lo recoge el viernes antes de las 5:30 pm y lo regresa el lunes desde las 8:00 am; la cantidad de clases no cambia. Los Internados comienzan los lunes, a partir del 18 de enero de 2027.`);
+    if (o.tipo === "hotel" || o.tipo === "internado") serv.push(`Antes de la primera noche el perro pasa una evaluación gratis de temperamento. Requisitos: vacunas al día con prueba (rabia, DHPP y Bordetella), mínimo 4 meses de edad, protección contra pulgas y garrapatas al día. No se aceptan hembras en celo.`);
     if (o.tipo === "daycare") serv.push(`Daycare: juego supervisado en grupo, de lunes a viernes de 8:00 am a 5:30 pm. Los días de un paquete se usan según disponibilidad de espacio.`);
     if (o.tipo === "consulta") serv.push(`Consulta de conducta de 45 a 60 minutos para trabajar un problema de conducta específico.`);
     if (o.tipo === "uncomando") serv.push(`Clase de un comando de unos 30 minutos para trabajar una sola destreza.`);
@@ -59,12 +62,14 @@
     S.push(["2. El servicio", serv]);
 
     const pago = [];
-    if (o.plan === "dep") pago.push(`El Cliente paga hoy un depósito de ${money(o.deposito)} para apartar su espacio. El balance de ${money(balance)} se paga antes de la mitad del ${orl ? "programa" : "paquete"}. El perro se gradúa cuando el pago está completo.`);
+    const hot = o.tipo === "hotel" || o.tipo === "internado";
+    if (o.plan === "dep") pago.push(`El Cliente paga hoy un depósito de ${money(o.deposito)} para apartar su espacio. El balance de ${money(balance)} se paga ${hot ? "el día que el Cliente deja a su perro" : "antes de la mitad del " + (orl ? "programa" : "paquete")}. El perro se gradúa cuando el pago está completo.`);
     else if (o.tipo === "membresia") pago.push(`El Cliente autoriza el cobro de ${money(o.total)} cada mes al método de pago que use. Puede cancelar en cualquier momento antes del próximo cobro; lo ya cobrado del mes en curso no se reembolsa.`);
     else pago.push(`El Cliente paga ${money(pagoHoy)} para reservar el servicio.`);
     if (o.tipo !== "membresia") pago.push(
       `EL DEPÓSITO Y LOS PAGOS NO SON REEMBOLSABLES. Si el Cliente cancela, se arrepiente, cambia de planes, no puede asistir en las fechas, falta a clases, se muda, o el perro no puede seguir por su conducta o su salud, NO se devuelve dinero, sin importar la razón ni cuánto tiempo falte para comenzar. Lo mismo aplica a los paquetes una vez comienzan.`,
       `LA ÚNICA EXCEPCIÓN: solo se devuelve dinero si es MORENO'S quien cancela el servicio o mueve la fecha anunciada. En ese caso, y únicamente en ese caso, el Cliente escoge entre (a) quedarse con la nueva fecha, con su depósito y su precio intactos, o (b) recibir el reembolso completo de lo que pagó por la parte del servicio que no se prestó. Ninguna otra situación da derecho a reembolso.`);
+    if (hot) pago.push(`En el hotel y los Internados también se devuelve el depósito completo si el perro NO pasa la evaluación de temperamento antes de su primera noche. Si Moreno's mueve la fecha de apertura del hotel, el Cliente escoge entre el reembolso completo o guardar su espacio con el mismo precio.`);
     pago.push(
       `Si el Cliente paga con Klarna, Afterpay u otra compañía de financiamiento, ese acuerdo es entre el Cliente y esa compañía. Moreno's recibe el pago completo y el Cliente sigue obligado con la compañía aunque cancele el servicio.`,
       `El Cliente se compromete a comunicarse primero con Moreno's ante cualquier problema con un cobro, en lugar de hacer una disputa o contracargo con su banco por servicios que se prestaron o se apartaron conforme a este contrato.`,
@@ -109,6 +114,7 @@
 
     const lugar = [];
     if (o.tipo === "daycare" || o.modalidad === "daycare" || o.tipo === "preapertura") lugar.push(`El perro se entrega con correa y collar o arnés con identificación, y se recoge antes de las 5:30 pm. Pasada esa hora puede aplicar un cargo adicional. Si el Cliente no recoge a su perro ni se comunica, Moreno's lo cuidará y el Cliente pagará el cuidado adicional.`, `El Cliente trae la comida porcionada y las medicinas rotuladas con instrucciones.`);
+    if (hot) lugar.push(`El perro se entrega con correa y collar o arnés con identificación, de lunes a viernes de 8:00 am a 5:30 pm. Recoger en domingo o fuera de horario tiene un cargo de $15. Las noches de feriado tienen un cargo de $10 adicional por noche, con mínimo de 2 noches.`, `El Cliente trae la comida porcionada para cada día y las medicinas rotuladas con instrucciones (administrar medicinas cuesta $5 por día). Los perros duermen sin jaulas y comparten el espacio con otros perros; aunque Moreno's supervisa y separa por tamaño y carácter, el juego y la convivencia entre perros tienen riesgos (rasguños, mordidas leves, contagios) que el Cliente acepta.`, `Si el perro se enferma o se lastima durante su estadía, Moreno's intentará comunicarse con el Cliente y queda autorizado a llevarlo al veterinario de su preferencia o al más cercano. El Cliente paga los gastos veterinarios. Si el Cliente no recoge a su perro en la fecha acordada ni se comunica, Moreno's lo cuidará y el Cliente pagará las noches adicionales.`);
     if (o.modalidad === "parque" || o.tipo === "orlando") lugar.push(`Las clases en parques, tiendas y otros lugares públicos tienen riesgos adicionales que Moreno's no controla, como otros perros sueltos, personas, tráfico, superficies y clima. El Cliente acepta esos riesgos y es responsable de su perro en todo momento junto al entrenador.`);
     if (o.modalidad === "domicilio") lugar.push(`En las clases a domicilio, el Cliente se asegura de que su casa sea un lugar seguro para la clase y avisa de otras mascotas, niños o personas presentes. Moreno's no es responsable por accidentes causados por condiciones de la propiedad.`);
     if (o.tipo === "grupal") lugar.push(`El Cliente se queda con su perro durante la clase grupal, lo mantiene con correa salvo que el entrenador indique lo contrario, y sigue las instrucciones del entrenador.`);

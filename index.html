@@ -87,6 +87,7 @@ footer{background:linear-gradient(135deg,#1B3A3F,#10272B)}
 .dog img{display:block;width:100%;height:auto}
 @media (max-width:820px){.dog{max-width:230px;justify-self:start}}
 .btn.sm{padding:.55rem 1.1rem;font-size:.92rem;margin-top:.7rem;align-self:flex-start}
+#hotel .was{margin:0;color:var(--muted);font-size:.95rem}#hotel .was s{margin-right:.4rem}#hotel .hl{margin:.4rem 0 .6rem 1.1rem;font-size:.95rem}#hotel .card .btn{margin-top:auto}
 .pk{margin-top:1.25rem;background:var(--surface);border:2px solid var(--orange);border-radius:18px;padding:1.5rem}
 .pk[hidden]{display:none}
 .pk h3{font-size:1.4rem;margin-bottom:.3rem}
@@ -368,7 +369,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
 <header class="bar" id="bar"><div class="wrap">
   <nav>
     <a class="logo" href="#">Moreno's<small>Dog Training and More</small></a>
-    <div class="links"><a href="#oferta">Oferta</a><a href="#servicios">Servicios</a><a href="#membresias">Membresías</a><a href="#reservar">Reservar</a><a href="#app">App</a><a href="#pagos">Pagos</a></div>
+    <div class="links"><a href="#oferta">Oferta</a><a href="#hotel">Hotel</a><a href="#servicios">Servicios</a><a href="#membresias">Membresías</a><a href="#reservar">Reservar</a><a href="#app">App</a><a href="#pagos">Pagos</a></div>
     <a class="btn sm navbtn" href="#reservar">Reservar</a>
     <button class="menubtn" id="menubtn" aria-label="Menú" aria-expanded="false">☰</button>
   </nav>
@@ -377,7 +378,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
   <div class="hero">
   <div>
     <h1>Entrenamiento que <em>funciona</em> para tu perro.</h1>
-    <p>Daycare, clases grupales y paquetes de entrenamiento, Básico e Intensivo. Reserva tu espacio directamente aquí.</p>
+    <p>Hotel sin jaulas, daycare, clases grupales y paquetes de entrenamiento, Básico e Intensivo. Reserva tu espacio directamente aquí.</p>
     <div class="row"><a class="btn" href="#reservar">Reservar un espacio</a><a class="btn line" href="#membresias">Ver membresías</a></div>
     <div class="places"><span class="pill">Local en Guaynabo, Puerto Rico</span><span class="pill">Visitas a Orlando, FL</span></div>
     <div class="facts"><div><b>Lun a vie</b><span>8:00 am a 5:30 pm</span></div><div><b>Guaynabo, PR</b><span>Calle Carazo</span></div><div><b>Orlando, FL</b><span>11 al 19 de diciembre</span></div></div>
@@ -396,7 +397,39 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
   <p class="note ofnote">Antes de pagar firmas el contrato del paquete. El depósito no se devuelve si cancelas tú; solo se devuelve si Moreno's cancela o mueve la fecha.</p>
 </div></div></section>
 
-<div class="marquee" aria-hidden="true"><div class="mq"><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span></div></div>
+
+<section id="hotel"><div class="wrap">
+  <h2>Hotel sin jaulas</h2>
+  <p class="lead">Abrimos el <b>15 de enero de 2027</b> en Guaynabo. Ya puedes separar tu fecha: solo hay <b>6 espacios por noche</b>.</p>
+  <div class="grid">
+    <div class="card"><h3>Hospedaje</h3><p>Duerme sin jaulas y de día juega en el daycare. Incluye el daycare del día.</p>
+      <div class="price">$40 <small>/ noche</small></div>
+      <ul class="hl"><li>Paquete de 7 noches: <b>$250</b></li><li>Segundo perrito de la familia: <b>$35</b> la noche</li><li>Miembro: <b>$35</b> · Miembro Plus: <b>$33</b></li><li>Feriados: +$10 la noche (mínimo 2 noches)</li><li>Recogido tarde o en domingo: +$15</li><li>Baño al salir: $20 · Medicinas: $5 por día</li></ul>
+      <a class="btn sm" data-wa="Hola, quiero separar fecha en el Hotel sin jaulas de Moreno's. Fechas: " href="#" target="_blank" rel="noopener">Separar mi fecha</a></div>
+    <div class="card pop"><h3>Básico Internado</h3><p>8 clases · 7 noches. Lo dejas el lunes y lo recoges el lunes siguiente.</p>
+      <p class="was"><s>$1,080</s> Ahorras $181</p><div class="price">$899</div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Básico Internado ($899) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
+    <div class="card"><h3>Básico Entre Semana</h3><p>8 clases · 6 noches. El fin de semana lo pasa en casa contigo. Lunes a viernes, y del lunes al miércoles siguiente.</p>
+      <p class="was"><s>$1,040</s> Ahorras $191</p><div class="price">$849</div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Básico Entre Semana ($849) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
+    <div class="card pop"><h3>Intensivo Internado</h3><p>12 clases · 11 noches. Lo dejas el lunes y lo recoges el viernes de la semana siguiente.</p>
+      <p class="was"><s>$1,540</s> Ahorras $241</p><div class="price">$1,299</div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Internado ($1,299) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
+    <div class="card"><h3>Intensivo Entre Semana</h3><p>12 clases · 9 noches. El fin de semana lo pasa en casa contigo. Dos semanas de lunes a viernes, y el lunes y martes de la tercera.</p>
+      <p class="was"><s>$1,460</s> Ahorras $261</p><div class="price">$1,199</div>
+      <a class="btn sm" data-wa="Hola, quiero separar el Intensivo Entre Semana ($1,199) en Moreno's. Semana que me interesa: " href="#" target="_blank" rel="noopener">Separar</a></div>
+  </div>
+  <p class="note" style="margin-top:1rem"><b>Todos los Internados incluyen:</b> entrenamiento diario, hotel, daycare, fotos y videos todos los días, baño al salir, certificado de graduación y una clase final con el dueño. El precio tachado es lo que cuesta por separado (paquete de entrenamiento en daycare + noches de hotel). El entrenamiento con clases ($600 y $800) es solo para quien trae a su perro a la clase.</p>
+  <div class="grid" style="margin-top:1rem">
+    <div class="card"><h3>1. Firma el contrato</h3><p>Antes de cualquier pago.</p></div>
+    <div class="card"><h3>2. Separa con el 50%</h3><p>El resto se paga el día que dejas a tu perrito.</p></div>
+    <div class="card"><h3>3. Evaluación GRATIS</h3><p>Es requisito antes de la primera noche. Si tu perrito no pasa, te devolvemos el depósito completo.</p></div>
+    <div class="card"><h3>Requisitos</h3><p>Vacunas al día con prueba (rabia, DHPP y Bordetella), mínimo 4 meses, protección contra pulgas y garrapatas. No se aceptan hembras en celo.</p></div>
+  </div>
+  <p class="note" style="margin-top:1rem">Si Moreno's mueve la fecha de apertura, escoges: te devolvemos todo o guardas tu espacio con el mismo precio. Si cancelas tú, el depósito no se devuelve.</p>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Hotel sin jaulas</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span></div></div>
 
 <section id="como"><div class="wrap">
   <h2>Así de fácil</h2>
@@ -448,6 +481,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
       <label for="bs">Servicio</label>
       <select id="bs"></select>
       <div id="bmw" hidden><label for="bm">Modalidad</label><select id="bm"><option>Con clases (traigo a mi perro)</option><option>Daycare + entrenamiento (lunes a viernes)</option><option>En parque</option><option>A domicilio</option></select></div>
+      <div id="bimw" hidden><label for="bim">Programa</label><select id="bim"><option>Básico Internado ($899) · 8 clases, 7 noches</option><option>Básico Entre Semana ($849) · 8 clases, 6 noches</option><option>Intensivo Internado ($1,299) · 12 clases, 11 noches</option><option>Intensivo Entre Semana ($1,199) · 12 clases, 9 noches</option></select></div>
       <div id="dtw"><label>Día</label><div class="days" id="days"></div>
       <label>Hora</label><div class="slots" id="slots"></div></div>
     </div>
@@ -488,6 +522,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
     <div class="card"><h3>Llegada y recogido</h3><p>Llega con correa y collar o arnés con identificación. Recógelo antes de las 5:30 pm; pasada la hora puede aplicar un cargo extra.</p></div>
     <div class="card"><h3>Cancelaciones</h3><p>Avísanos con 24 horas de anticipación. Las ausencias sin aviso repetidas pueden afectar futuras reservas.</p></div>
     <div class="card"><h3>Conducta</h3><p>Perros agresivos con personas o con otros perros no pueden entrar al grupo. Si pasa algo, te avisamos de inmediato.</p></div>
+    <div class="card"><h3>Hotel</h3><p>Evaluación gratis antes de la primera noche. No se aceptan hembras en celo. Recogido en domingo o fuera de horario: +$15.</p></div>
     <div class="card"><h3>Comida y medicinas</h3><p>Trae la comida porcionada y las medicinas rotuladas con instrucciones. Marca todas las pertenencias con el nombre de tu perro.</p></div>
   </div>
 </div></section>
@@ -535,7 +570,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
 // CONFIG: edita precios, horas y fechas aquí
 const WA="17874722230";
 const SVC={
- pr:[["Daycare","Día completo con juego supervisado.",30,"/ día","daycare"],["Clase grupal","Socialización y obediencia con otros perros, para perros que ya saben algunos comandos. Los sábados, de 8:00 am a 1:00 pm. Grupos de 6 a 10 perros: la fecha se fija cuando se llena el grupo.",60,"/ perro"],["Clase de un comando","Para aprender una sola destreza (sentado, ven, caminar con correa). Unos 30 min.",40,"/ sesión"],["Consulta de conducta","Para trabajar un problema de conducta específico: ansiedad, ladridos, reactividad. 45 a 60 min.",65,"/ consulta","consulta"],["Paquete Básico","Obedece en casa: ven, siéntate, échate, caminar sin jalar y quieto, en un área cerrada. 8 clases.",600,"/ paquete","basico"],["Paquete Intensivo","Los mismos 5 comandos, confiables fuera de casa y con distracciones. 14 clases.",800,"/ paquete","intensivo"]],
+ pr:[["Daycare","Día completo con juego supervisado.",30,"/ día","daycare"],["Clase grupal","Socialización y obediencia con otros perros, para perros que ya saben algunos comandos. Los sábados, de 8:00 am a 1:00 pm. Grupos de 6 a 10 perros: la fecha se fija cuando se llena el grupo.",60,"/ perro"],["Clase de un comando","Para aprender una sola destreza (sentado, ven, caminar con correa). Unos 30 min.",40,"/ sesión"],["Consulta de conducta","Para trabajar un problema de conducta específico: ansiedad, ladridos, reactividad. 45 a 60 min.",65,"/ consulta","consulta"],["Paquete Básico","Obedece en casa: ven, siéntate, échate, caminar sin jalar y quieto, en un área cerrada. 8 clases.",600,"/ paquete","basico"],["Paquete Intensivo","Los mismos 5 comandos, confiables fuera de casa y con distracciones. 14 clases.",800,"/ paquete","intensivo"],["Hotel sin jaulas","Duerme sin jaulas y de día juega en el daycare. Abrimos el 15 de enero de 2027. Solo 6 espacios por noche.",40,"/ noche","hotel"],["Entrenamiento + Hotel (Internado)","Tu perro se queda con nosotros, entrena todos los días y regresa educado. Básico desde $849, Intensivo desde $1,199.",849,"/ paquete","internado"]],
  orl:[["Entrenamiento Intensivo","Del viernes 11 al sábado 19 de diciembre en Cypress Grove Park: 9 clases, una por día (llegas cuando puedas, de 8 am a 8 pm). Aprende sit, down, stay y heel (caminar a tu lado) más entrenamiento para hacer sus necesidades, con práctica en Vineland Premium Outlets. 100% personalizado. Valorado en $1,000. Separa antes del viernes 4 de diciembre.",800,"/ programa"]]
 };
 const OFFER={pr:"Oferta de apertura: daycare a $25 por día durante el primer mes.",orl:"Orlando: del 11 al 19 de diciembre. Entrenamiento Intensivo a $800 (valorado en $1,000). Separa con $200 antes del viernes 4 de diciembre; el resto con Klarna, Afterpay o plan de pago. Si nosotros movemos la fecha, te devolvemos el depósito o te quedas con la nueva fecha, tú escoges."};
@@ -553,6 +588,8 @@ const PRICES={basico:{clases:600,daycare:800,parque:1050,domicilio:1300},intensi
 const MDS=["clases","daycare","parque","domicilio"];
 const PAYWA="Te enviamos el enlace de pago por WhatsApp al confirmar tu reserva.";
 const PK={daycare:{t:"Paquetes de daycare",tag:"Primer mes: $25 por día",o:[["Día completo","$30","por día (regular). Primer mes: $25 por día.",[["Pagar $25 (oferta de apertura)",PAY.dc1]]],["Medio día","$18","hasta 5 horas",[["Pagar $18",PAY.dc05]]],["Paquete de 5 días","$135","$27 por día",[["Pagar $135",PAY.dc5]]],["Paquete de 10 días","$250","$25 por día",[["Pagar $250",PAY.dc10]]]]},consulta:{t:"Consulta de conducta",tag:"Para un problema específico",o:[["Consulta de conducta","$65","45 a 60 minutos.",[["Pagar $65",PAY.consulta]]]]}};
+PK.hotel={t:"Hotel sin jaulas",tag:"Apertura: 15 de enero de 2027 · 6 espacios por noche",o:[["Noche","$40","Incluye el daycare del día. Miembro $35 · Miembro Plus $33.",[]],["Paquete de 7 noches","$250","$35.71 por noche.",[]],["Segundo perrito","$35","por noche, misma familia.",[]],["Extras","+$10","por noche en feriados (mínimo 2 noches). Recogido tarde o en domingo +$15. Baño al salir $20. Medicinas $5 por día.",[]]]};
+PK.internado={t:"Entrenamiento + Hotel (Internado)",tag:"Incluye entrenamiento diario, hotel, daycare, fotos, baño y certificado",o:[["Básico Internado","$899","8 clases · 7 noches. Lunes a lunes. Por separado $1,080: ahorras $181.",[]],["Básico Entre Semana","$849","8 clases · 6 noches. Fin de semana en casa. Por separado $1,040: ahorras $191.",[]],["Intensivo Internado","$1,299","12 clases · 11 noches. Lunes al viernes de la semana siguiente. Por separado $1,540: ahorras $241.",[]],["Intensivo Entre Semana","$1,199","12 clases · 9 noches. Fin de semana en casa. Por separado $1,460: ahorras $261.",[]]]};
 const MODOS=(k,cl,n,sem,ven,dp,dc)=>[["Con clases","$"+cl,n+" clases de 45 a 60 min, 4 por semana. Terminas en "+sem+". Vence en "+ven+" semanas.",[["Pagar $"+cl,PAY[k].clases[0]],["Depósito $"+cl/2,PAY[k].clases[1]]]],["Daycare + entrenamiento","$"+dp,PAY[k].daycare?dc:dc+" "+PAYWA,PAY[k].daycare?[["Pagar $"+dp,PAY[k].daycare[0]],["Depósito $"+dp/2,PAY[k].daycare[1]]]:[]],["En parque","$"+(dp+250),n+" clases de 45 a 60 min en un parque, para practicar con distracciones reales. Mismo horario y vencimiento que con clases. "+PAYWA,[]],["A domicilio","$"+(dp+500),n+" clases de 45 a 60 min en tu casa: vamos nosotros a donde estás tú. Mismo horario y vencimiento que con clases. "+PAYWA,[]]];
 PK.basico={t:"Paquete Básico",tag:"Obedece en casa · 8 clases",o:MODOS("basico",600,8,"2 semanas",4,800,"Lunes a viernes, unas 1.5 semanas. Tu perro entrena durante el día y lo recoges en la tarde. Incluye 2 clases contigo para aprender a manejarlo.")};
 PK.intensivo={t:"Paquete Intensivo",tag:"Obedece en cualquier lugar · 14 clases",o:MODOS("intensivo",800,14,"3.5 semanas",6,1100,"Lunes a viernes, unas 3 semanas. Tu perro entrena durante el día y lo recoges en la tarde. Incluye 2 clases contigo para aprender a manejarlo.")};
@@ -571,6 +608,7 @@ function cards(){
 function days(){
  let list=[];
  if(st.loc==="orl"){const t=iso(new Date());list=ORL_DATES.filter(x=>x>=t).map(x=>new Date(x+"T12:00:00"));}
+ else if(hot()){const h=hot(),t=new Date(),o=new Date((h==="internado"?INT_OPEN:HOTEL_OPEN)+"T12:00:00"),d=t>o?new Date(t.getFullYear(),t.getMonth(),t.getDate()+1,12):o;for(let i=0;list.length<10;i++){const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12);if(h==="internado"?n.getDay()===1:true)list.push(n);}}
  else{const d=new Date();for(let i=1;list.length<10;i++){const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12);if(n.getDay()!==0)list.push(n);}}
  $("#days").innerHTML=list.length?list.map(d=>`<button type="button" class="chip" data-d="${iso(d)}" aria-pressed="false">${fmt(d)}</button>`).join(""):'<span class="note">No hay fechas próximas.</span>';
  $("#slots").innerHTML=TIMES[st.loc].map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="false">${t}</button>`).join("");
@@ -581,15 +619,18 @@ function form(){
  modal();days();sum();
 }
 const PKS=["basico","intensivo"];
+const HOTEL_OPEN="2027-01-15",INT_OPEN="2027-01-18";
+function hot(){const s=SVC[st.loc].find(x=>x[0]===$("#bs").value);return st.loc==="pr"&&s&&(s[4]==="hotel"||s[4]==="internado")?s[4]:"";}
 function grp(){return st.loc==="pr"&&$("#bs").value==="Clase grupal";}
 function orl(){return st.loc==="orl";}
-function modal(){$("#dtw").hidden=grp()||orl();$("#send").textContent=grp()?"Apuntarme a la lista":"Solicitar por WhatsApp";const s=SVC[st.loc].find(x=>x[0]===$("#bs").value);$("#bmw").hidden=!(s&&PKS.includes(s[4]));$("#bplw").hidden=orl()?false:$("#bmw").hidden;$("#bpl").options[1].text=orl()?"Plan de pago: depósito de $200 para apartar y $800 antes de la mitad del programa":"Plan de pago: 50% para apartar y el resto antes de la mitad del paquete";}
-function mod(){return $("#bmw").hidden?"":" ("+$("#bm").value+")";}
+function modal(){$("#dtw").hidden=grp()||orl();$("#send").textContent=grp()?"Apuntarme a la lista":"Solicitar por WhatsApp";const s=SVC[st.loc].find(x=>x[0]===$("#bs").value);$("#bmw").hidden=!(s&&PKS.includes(s[4]));$("#bimw").hidden=hot()!=="internado";$("#bplw").hidden=orl()||hot()?false:$("#bmw").hidden;$("#bpl").options[1].text=orl()?"Plan de pago: depósito de $200 para apartar y $800 antes de la mitad del programa":hot()?"Separar con el 50% y el resto al dejar a mi perrito":"Plan de pago: 50% para apartar y el resto antes de la mitad del paquete";days();}
+function mod(){return !$("#bimw").hidden?" ("+$("#bim").value+")":$("#bmw").hidden?"":" ("+$("#bm").value+")";}
 function payUpd(){
  const s=SVC[st.loc].find(x=>x[0]===$("#bs").value);let b=null,m="Para este servicio, reserva por WhatsApp y te enviamos el enlace de pago.";
  if(st.loc==="orl"){b=[["Pagar $800 completo",ORLPAY.full],["Pagar depósito de $200",ORLPAY.dep]];m="Para apartar tu espacio paga el depósito de $200 antes del viernes 4 de diciembre (sin depósito no se separa nada). O paga los $800 completos. Con tarjeta puedes escoger Klarna para pagar en cuotas. El balance de $600 se paga antes de la mitad del programa.";}
  else if(s){
   if(s[0]==="Daycare"){b=[["Día completo $25 (apertura)",PAY.dc1],["Medio día $18",PAY.dc05],["5 días $135",PAY.dc5],["10 días $250",PAY.dc10]];m="Paga un día, un medio día o un paquete de daycare.";}
+  else if(s[4]==="hotel"||s[4]==="internado")m="Abrimos el 15 de enero de 2027. Escoge el día que lo traes y solicita por WhatsApp: firmas el contrato, separas con el 50% y el resto se paga al dejar a tu perrito. La evaluación es gratis y es requisito antes de la primera noche.";
   else if(s[0]==="Consulta de conducta")b=[["Pagar $65",PAY.consulta]];
   else if(s[0]==="Clase grupal")m="Pagas cuando se llene el grupo y confirmemos la fecha. Te enviamos el enlace de pago por WhatsApp.";
   else if(PKS.includes(s[4])){const k=s[4],md=MDS[$("#bm").selectedIndex],pr=PRICES[k][md],L=PAY[k][md];
@@ -615,19 +656,20 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setLoc(b.data
 $("#bl").onchange=e=>setLoc(e.target.value);
 $("#bs").onchange=()=>{modal();sum();};
 $("#bm").onchange=sum;
+$("#bim").onchange=sum;
 $("#bpl").onchange=sum;
 $("#days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;document.querySelectorAll("#days .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));sum();};
 $("#slots").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;st.time=b.dataset.t;document.querySelectorAll("#slots .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));sum();};
 $("#send").onclick=()=>{
  if(!grp()&&!orl()&&(!st.day||!st.time)){$("#sum").textContent="Escoge un día y una hora antes de enviar.";return;}
- const m=`Hola, quiero reservar en Moreno's Dog Training.\nUbicación: ${st.loc==="pr"?"Puerto Rico":"Orlando"}\nServicio: ${$("#bs").value}\n${$("#bmw").hidden?"":"Modalidad: "+$("#bm").value+"\n"}${orl()?"Fechas: 11 al 19 de diciembre":grp()?"Me apunto a la lista de la próxima clase grupal (avísenme la fecha cuando se llene el grupo)":"Día: "+st.day+"\nHora: "+st.time}\nNombre: ${$("#bn").value}\nPerro: ${$("#bd").value}\nPago: ${$("#bpm").value}${$("#bplw").hidden?"":"\nPlan: "+$("#bpl").value}`;
+ const m=`Hola, quiero reservar en Moreno's Dog Training.\nUbicación: ${st.loc==="pr"?"Puerto Rico":"Orlando"}\nServicio: ${$("#bs").value}\n${$("#bmw").hidden?"":"Modalidad: "+$("#bm").value+"\n"}${$("#bimw").hidden?"":"Programa: "+$("#bim").value+"\n"}${orl()?"Fechas: 11 al 19 de diciembre":grp()?"Me apunto a la lista de la próxima clase grupal (avísenme la fecha cuando se llene el grupo)":"Día: "+st.day+"\nHora: "+st.time}\nNombre: ${$("#bn").value}\nPerro: ${$("#bd").value}\nPago: ${$("#bpm").value}${$("#bplw").hidden?"":"\nPlan: "+$("#bpl").value}`;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
 };
 document.querySelectorAll("[data-wa]").forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(a.dataset.wa));
 $("#mwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero información de Moreno's Dog Training.");
 $("#wafab").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero información de Moreno's Dog Training.");
 // etiquetas pequeñas sobre cada título
-const EY={servicios:"Servicios",membresias:"Membresías",reservar:"Reserva",tienda:"Tienda",reglas:"Daycare",pagos:"Pagos",como:"Cómo funciona"};
+const EY={hotel:"Nuevo · Hotel",servicios:"Servicios",membresias:"Membresías",reservar:"Reserva",tienda:"Tienda",reglas:"Daycare",pagos:"Pagos",como:"Cómo funciona"};
 for(const k in EY){const h=document.querySelector("#"+k+" h2");if(h){const e=document.createElement("span");e.className="eyebrow";e.textContent=EY[k];h.parentNode.insertBefore(e,h);}}
 // barra superior con vidrio al bajar
 const bar=$("#bar");const onS=()=>bar.classList.toggle("scrolled",window.scrollY>40);addEventListener("scroll",onS,{passive:true});onS();

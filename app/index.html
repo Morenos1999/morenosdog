@@ -328,6 +328,13 @@ const today = () => iso(new Date());
 const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const nice = (s) => { const d = parse(s); return DOW[d.getDay()].charAt(0) + DOW[d.getDay()].slice(1).toLowerCase() + " " + d.getDate() + " " + MES[d.getMonth()]; };
 const when = (ts) => { const d = new Date(ts), t = d.toLocaleTimeString("es-PR", { hour: "numeric", minute: "2-digit" }); return iso(d) === today() ? "Hoy " + t : nice(iso(d)) + " · " + t; };
+const HOTEL_OPEN = "2027-01-15", INT_OPEN = "2027-01-18";
+function hotelDays(n, mondays) {
+  const out = [], d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1);
+  const o = parse(mondays ? INT_OPEN : HOTEL_OPEN); if (d < o) d.setTime(o.getTime());
+  while (out.length < n) { if (mondays ? d.getDay() === 1 : true) out.push(iso(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
 function nextDays(n) {
   const out = [], d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1);
   while (out.length < n) { if (d.getDay() >= 1 && d.getDay() <= 5) out.push(iso(d)); d.setDate(d.getDate() + 1); }
@@ -428,6 +435,14 @@ const links = (a) => (a && a.some(Boolean) ? a : null);
 function options() {
   if (R.tab === "oferta") return [{ name: OFERTA.titulo, sub: "14 clases · daycare + entrenamiento lunes a viernes · aparta con $" + OFERTA.deposito + " antes de la apertura", price: OFERTA.precio, was: OFERTA.valor, pay: links(PAY.pre), deposit: true, depAmt: OFERTA.deposito, noDay: true, tipo: "preapertura", paquete: "intensivo", modalidad: "daycare" }];
   if (R.tab === "orlando") return [{ name: ORLANDO.titulo, sub: ORLANDO.fechas + " · 9 clases en Cypress Grove Park · aparta con $" + ORLANDO.deposito + " antes del 4 de diciembre", price: ORLANDO.precio, was: ORLANDO.valor, pay: links(PAY.orl), deposit: true, depAmt: ORLANDO.deposito, noDay: true, tipo: "orlando" }];
+  if (R.tab === "hotel") return [
+    { name: "Hotel · 1 noche", sub: "Incluye el daycare del día · Miembro $35 · Plus $33", price: 40, pay: null, deposit: true, tipo: "hotel" },
+    { name: "Hotel · 7 noches", sub: "$35.71 la noche", price: 250, pay: null, deposit: true, tipo: "hotel" },
+    { name: "Básico Internado", sub: "8 clases · 7 noches · lunes a lunes · ahorras $181", price: 899, was: 1080, pay: null, deposit: true, tipo: "internado", paquete: "basico" },
+    { name: "Básico Entre Semana", sub: "8 clases · 6 noches · fin de semana en casa · ahorras $191", price: 849, was: 1040, pay: null, deposit: true, tipo: "internado", paquete: "basico" },
+    { name: "Intensivo Internado", sub: "12 clases · 11 noches · lunes al viernes siguiente · ahorras $241", price: 1299, was: 1540, pay: null, deposit: true, tipo: "internado", paquete: "intensivo" },
+    { name: "Intensivo Entre Semana", sub: "12 clases · 9 noches · fin de semana en casa · ahorras $261", price: 1199, was: 1460, pay: null, deposit: true, tipo: "internado", paquete: "intensivo" }
+  ];
   if (R.tab === "daycare") return [
     { name: "Día completo", sub: "Oferta de apertura · regular $30", price: 25, pay: [PAY.dc1], tipo: "daycare" },
     { name: "Medio día", sub: "Hasta 5 horas", price: 18, pay: [PAY.dc05], tipo: "daycare" },
@@ -545,6 +560,7 @@ V.inicio = () => {
     <span class="eyebrow">Servicios</span>
     <h2 class="d" style="margin-top:-6px">¿Qué hacemos hoy?</h2>
     <div class="grid2">
+      <button class="tile t-orange" data-go="hotel" style="grid-column:1/-1"><span class="sticker">¡Nuevo!</span>${ic("home")}<div><b>Hotel sin jaulas</b><span>Abre el 15 de enero · $40 la noche · Internado desde $849</span></div></button>
       <button class="tile t-teal" data-go="daycare"><span class="sticker">¡$25 apertura!</span>${ic("home")}<div><b>Daycare</b><span>Desde $18</span></div></button>
       <button class="tile t-orange" data-go="train">${ic("train")}<div><b>Entrenamiento</b><span>Desde $600</span></div></button>
       <button class="tile t-glass" data-go="grupal">${ic("group")}<div><b>Clase grupal</b><span>Sábados · $60</span></div></button>
@@ -567,14 +583,14 @@ V.reservar = () => {
   const opts = options();
   if (R.opt >= opts.length) R.opt = 0;
   const o = opts[R.opt];
-  const tabs = (OFERTA.on ? [["oferta", "Oferta"]] : []).concat(ORLANDO.on ? [["orlando", "Orlando"]] : []).concat([["daycare", "Daycare"], ["train", "Entrenar"], ["clase", "Clases"], ["grupal", "Grupal"]]);
-  const days = nextDays(15);
+  const tabs = (OFERTA.on ? [["oferta", "Oferta"]] : []).concat(ORLANDO.on ? [["orlando", "Orlando"]] : []).concat([["hotel", "Hotel"], ["daycare", "Daycare"], ["train", "Entrenar"], ["clase", "Clases"], ["grupal", "Grupal"]]);
+  const days = R.tab === "hotel" ? hotelDays(15, o.tipo === "internado") : nextDays(15);
   if (R.day && !days.includes(R.day)) R.day = "";
   const hasStripe = !!(o.pay && o.pay[0]);
   if (!hasStripe && R.method === "stripe") R.method = "ath";
   if (!o.deposit) R.plan = "full";
   const amount = R.plan === "dep" ? depOf(o) : o.price;
-  const titleFor = { oferta: "Oferta de pre-apertura", orlando: "Orlando · 11 al 19 de diciembre", daycare: "Elige el plan", train: "Elige el paquete", clase: "Elige la clase", grupal: "Clase grupal" }[R.tab];
+  const titleFor = { hotel: "Hotel sin jaulas · abre el 15 de enero", oferta: "Oferta de pre-apertura", orlando: "Orlando · 11 al 19 de diciembre", daycare: "Elige el plan", train: "Elige el paquete", clase: "Elige la clase", grupal: "Clase grupal" }[R.tab];
   return `
   <section class="hero">
     ${paw("right:-20px;top:24px;transform:rotate(18deg);opacity:.22", 130)}
@@ -588,17 +604,18 @@ V.reservar = () => {
     <p class="note">${MODS.find((m) => m[0] === R.mod)[2]}</p></section>` : ""}
   <section class="sec"><h2 class="d" style="font-size:22px">${titleFor}</h2>
     ${opts.map((x, i) => `<button type="button" class="opt" data-opt="${i}" aria-pressed="${i === R.opt}"><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">${x.was ? `<span class="was">${money(x.was)}</span>` : ""}<span class="price">${money(x.price)}</span></span></button>`).join("")}
+    ${R.tab === "hotel" ? '<p class="note">Sin jaulas · solo 6 espacios por noche. Los Internados incluyen entrenamiento diario, hotel, daycare, fotos y videos, baño al salir, certificado y una clase final contigo. Evaluación GRATIS antes de la primera noche (si no pasa, te devolvemos el depósito). Requisitos: vacunas al día, mínimo 4 meses, sin pulgas ni garrapatas y no se aceptan hembras en celo.</p>' : ""}
     ${R.tab === "train" ? '<p class="note">Los mismos 5 comandos en los tres paquetes: ven, siéntate, échate, caminar sin halar y quieto. Lo que cambia es dónde y con cuántas distracciones los obedece.</p>' : ""}
   </section>
   ${R.tab === "oferta" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona la oferta?</b><p class="note" style="margin-top:6px">El Paquete Intensivo en daycare vale ${money(OFERTA.valor)}. Si apartas tu espacio con un depósito de ${money(OFERTA.deposito)} <b style="color:var(--ink)">antes de la apertura</b> de Moreno's, te lo dejamos en ${money(OFERTA.precio)}. El balance de ${money(OFERTA.precio - OFERTA.deposito)} lo pagas antes de la mitad del paquete, con tarjeta, Klarna, ATH Móvil, efectivo o cheque. Cuando abramos coordinamos contigo el día de comienzo.</p></div></section>` : R.tab === "orlando" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">Del viernes 11 al sábado 19 de diciembre en Cypress Grove Park: 9 clases, una por día. Aprende sit, down, stay y heel más entrenamiento para hacer sus necesidades, con práctica en Vineland Premium Outlets. Vale ${money(ORLANDO.valor)}; te lo dejamos en ${money(ORLANDO.precio)}. Aparta con ${money(ORLANDO.deposito)} <b style="color:var(--ink)">antes del viernes 4 de diciembre</b> y paga el resto antes de la mitad del programa, con tarjeta, Klarna, Afterpay, ATH Móvil, efectivo o cheque. Si nosotros movemos la fecha, escoges entre la devolución del depósito o la nueva fecha.</p></div></section>` : isGroup() ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">Te apuntamos en la lista y, cuando se llenan los cupos (6 a 10 perros), fijamos el sábado y te avisamos por WhatsApp. Es para perros que ya saben algunos comandos.</p></div></section>` : `
-  ${o.noDay ? "" : `<section class="sec"><h2 class="d" style="font-size:22px">${R.tab === "clase" ? "¿Qué día?" : "¿Qué día empezamos?"}</h2>
+  ${o.noDay ? "" : `<section class="sec"><h2 class="d" style="font-size:22px">${R.tab === "clase" ? "¿Qué día?" : R.tab === "hotel" ? "¿Qué día lo traes?" : "¿Qué día empezamos?"}</h2>
     <div class="days" role="group" aria-label="Día">${days.map((d) => { const x = parse(d); return `<button type="button" class="day" data-day="${d}" aria-pressed="${R.day === d}" aria-label="${nice(d)}"><small>${DOW[x.getDay()]}</small><b>${x.getDate()}</b></button>`; }).join("")}</div>
     ${needsTime() ? `<div class="chips" role="group" aria-label="Hora">${TIMES.map((t) => `<button type="button" class="chip" data-time="${t}" aria-pressed="${R.time === t}">${t}</button>`).join("")}</div>` : '<p class="note">Entrada desde las 8:00 am · recogido antes de las 5:30 pm.</p>'}
   </section>`}`}
   <section class="sec"><h2 class="d" style="font-size:22px">¿Cómo pagas?</h2>
     ${o.deposit ? `<div class="chips" role="group" aria-label="Plan">${[["full", "Pago completo"], ["dep", o.depAmt ? "Depósito " + money(o.depAmt) : "Depósito 50%"]].map((p) => `<button type="button" class="chip" data-plan="${p[0]}" aria-pressed="${R.plan === p[0]}">${p[1]}</button>`).join("")}</div>` : ""}
     <div class="chips" role="group" aria-label="Forma de pago">${[["stripe", "Tarjeta o Klarna"], ["ath", "ATH Móvil"], ["cash", "Efectivo"], ["check", "Cheque"]].map((m) => `<button type="button" class="chip" data-method="${m[0]}" aria-pressed="${R.method === m[0]}" ${m[0] === "stripe" && !hasStripe ? 'disabled style="opacity:.4"' : ""}>${m[1]}</button>`).join("")}</div>
-    <p class="note">${R.plan === "dep" ? "Depositas " + (o.depAmt ? money(o.depAmt) : "el 50%") + " para apartar tu espacio y pagas el resto antes de la mitad del paquete. El depósito no se devuelve si cancelas tú; solo se devuelve si Moreno's cancela o mueve la fecha." : !hasStripe ? "Este servicio se paga por ATH Móvil, efectivo o cheque. Te damos las instrucciones por WhatsApp." : R.method === "stripe" ? "Pagas seguro con Stripe. Con Klarna lo divides en cuotas." : "Te damos las instrucciones de pago por WhatsApp."}</p>
+    <p class="note">${R.plan === "dep" ? "Depositas " + (o.depAmt ? money(o.depAmt) : "el 50%") + " para apartar tu espacio y pagas el resto " + (R.tab === "hotel" ? "el día que dejas a tu perrito." : "antes de la mitad del paquete.") + " El depósito no se devuelve si cancelas tú; solo se devuelve si Moreno's cancela o mueve la fecha." : !hasStripe ? "Este servicio se paga por ATH Móvil, efectivo o cheque. Te damos las instrucciones por WhatsApp." : R.method === "stripe" ? "Pagas seguro con Stripe. Con Klarna lo divides en cuotas." : "Te damos las instrucciones de pago por WhatsApp."}</p>
   </section>
   <div style="height:90px"></div>
   <div class="paybar"><div><small>${R.plan === "dep" ? "Pagas hoy" : "Total"}</small><b>${money(amount)}</b></div>
@@ -1057,6 +1074,7 @@ function specialHash() {
   const h = location.hash.replace("#", "");
   if (h === "oferta" || h === "orlando" || h === "instalar") SPECIAL = true;
   if (h === "orlando") { R.tab = ORLANDO.on ? "orlando" : "train"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
+  if (h === "hotel") { R.tab = "hotel"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
   if (h === "oferta") { R.tab = OFERTA.on ? "oferta" : "train"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
   if (h === "instalar") { history.replaceState(null, "", location.pathname + "#inicio"); setTimeout(installSheet, 400); }
 }
@@ -1349,7 +1367,7 @@ async function confirmBooking() {
   if (!dog) { toast("Primero añade a tu perro"); return openFicha(null); }
   if (!dog.ficha_ok) { toast("Completa la ficha de " + dog.nombre + " antes de reservar"); return openFicha(dog); }
   const mod = R.tab === "train" ? MODS.find((m) => m[0] === R.mod)[1] : "";
-  const titulo = R.tab === "oferta" ? `Oferta Pre-Apertura · ${o.name}` : R.tab === "orlando" ? `Orlando · Entrenamiento Intensivo (${ORLANDO.fechas})` : R.tab === "train" ? `Paquete ${o.name} · ${mod}` : R.tab === "daycare" ? `Daycare · ${o.name}` : o.name;
+  const titulo = R.tab === "oferta" ? `Oferta Pre-Apertura · ${o.name}` : R.tab === "orlando" ? `Orlando · Entrenamiento Intensivo (${ORLANDO.fechas})` : R.tab === "train" ? `Paquete ${o.name} · ${mod}` : R.tab === "daycare" ? `Daycare · ${o.name}` : R.tab === "hotel" && o.tipo === "internado" ? `Entrenamiento + Hotel · ${o.name}` : o.name;
   const payNow = R.plan === "dep" ? depOf(o) : o.price;
   const methodName = { stripe: "Tarjeta o Klarna (Stripe)", ath: "ATH Móvil", cash: "Efectivo", check: "Cheque" }[R.method];
   // 1) Contrato firmado antes de cualquier pago
