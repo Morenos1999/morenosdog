@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const VERSION = "2026-12-v5";
+  const VERSION = "2026-12-v6";
   const SB_URL = "https://izxrwlfppyhmixzgtszi.supabase.co";
   const SB_KEY = "sb_publishable_zlagmwExxroomeqSBvWAWA_OT2nouon";
   const NEGOCIO = "Moreno's Dog Training and More";
@@ -49,8 +49,8 @@
     if (o.tipo === "preapertura") serv.push(
       `Oferta de pre-apertura: Paquete Intensivo en daycare (14 clases, daycare + entrenamiento de lunes a viernes, más 2 clases con el Cliente al final). Valor regular ${money(1100)}; precio de oferta ${money(800)}.`,
       `La oferta es solo para quien paga un depósito de ${money(200)} antes de la apertura del local de Moreno's. La fecha de comienzo se coordina con el Cliente después de la apertura. Si la apertura se atrasa, el espacio y el precio de oferta se mantienen.`);
-    if (o.tipo === "orlando") serv.push(`Entrenamiento Intensivo en Orlando: 9 clases de 45 a 60 minutos, una por día, del viernes 11 al sábado 19 de diciembre de 2026 en Cypress Grove Park, con práctica en Vineland Premium Outlets. Enseña 4 comandos (sit, down, stay y heel) más entrenamiento para hacer sus necesidades. Valor regular ${money(1000)}; precio de oferta ${money(800)}.`,
-      `El viaje a Orlando se confirma solo si se llega al mínimo de clientes. Moreno's confirmará o moverá la fecha a más tardar el viernes 4 de diciembre de 2026. Las clases que el Cliente no tome dentro de esas fechas se pierden y no se reembolsan.`);
+    if (o.tipo === "orlando") serv.push(`Entrenamiento Intensivo en Orlando: 9 clases de 45 a 60 minutos, una por día durante 9 días seguidos, en Cypress Grove Park, con práctica en Vineland Premium Outlets. Enseña 4 comandos (sit, down, stay y heel) más entrenamiento para hacer sus necesidades. Valor regular ${money(1000)}; precio de oferta ${money(800)}.`,
+      `El viaje a Orlando se confirma solo si se llega al mínimo de clientes. Moreno's anunciará la fecha cuando se llene el grupo y se la confirmará al Cliente con anticipación. Las clases que el Cliente no tome dentro de esas fechas se pierden y no se reembolsan.`);
     if (o.tipo === "hotel") serv.push(`Hotel sin jaulas en el local de Moreno's. El perro duerme sin jaulas junto a otros perros evaluados, y de día está en el daycare supervisado (el daycare del día está incluido). Cupo máximo de 6 perros por noche. El hotel abre el 15 de enero de 2027.`);
     if (o.tipo === "internado") serv.push(`Entrenamiento + Hotel (Internado) ${o.paquete === "intensivo" ? "Intensivo de 12 clases" : "Básico de 8 clases"}: el perro se queda en el hotel sin jaulas de Moreno's, entrena todos los días y está en el daycare supervisado durante el día. Incluye fotos y videos diarios, baño al salir, certificado de graduación y una clase final con el Cliente. En la modalidad Entre Semana el perro pasa los fines de semana en casa con el Cliente, que lo recoge el viernes antes de las 5:30 pm y lo regresa el lunes desde las 8:00 am; la cantidad de clases no cambia. Los Internados comienzan los lunes, a partir del 18 de enero de 2027.`);
     if (o.tipo === "hotel" || o.tipo === "internado") serv.push(`Antes de la primera noche el perro pasa una evaluación gratis de temperamento. Requisitos: vacunas al día con prueba (rabia, DHPP y Bordetella), mínimo 4 meses de edad, protección contra pulgas y garrapatas al día. No se aceptan hembras en celo.`);
