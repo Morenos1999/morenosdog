@@ -278,7 +278,7 @@ const VACS = [["rabia", "Rabia", true], ["dhpp", "DHPP (moquillo y parvo)", true
 const TIMES = ["9:00 am", "11:00 am", "2:00 pm", "4:00 pm"];
 const PKG = {
   basico: { name: "Básico", sub: "8 clases · obedece en casa", prices: { clases: 600, daycare: 800, parque: 1050, domicilio: 1300 } },
-  intensivo: { name: "Intensivo", sub: "14 clases · obedece en cualquier lugar", prices: { clases: 800, daycare: 1100, parque: 1350, domicilio: 1600 } }
+  intensivo: { name: "Intensivo", sub: "12 clases · obedece en cualquier lugar", prices: { clases: 800, daycare: 1100, parque: 1350, domicilio: 1600 } }
 };
 const MODS = [
   ["clases", "Con clases", "Traes a tu perro a clases de 45 a 60 min."],
@@ -433,7 +433,7 @@ async function refresh() {
 const R = { tab: "daycare", opt: 0, mod: "clases", day: "", time: "", method: "stripe", plan: "full" };
 const links = (a) => (a && a.some(Boolean) ? a : null);
 function options() {
-  if (R.tab === "oferta") return [{ name: OFERTA.titulo, sub: "14 clases · daycare + entrenamiento lunes a viernes · aparta con $" + OFERTA.deposito + " antes de la apertura", price: OFERTA.precio, was: OFERTA.valor, pay: links(PAY.pre), deposit: true, depAmt: OFERTA.deposito, noDay: true, tipo: "preapertura", paquete: "intensivo", modalidad: "daycare" }];
+  if (R.tab === "oferta") return [{ name: OFERTA.titulo, sub: "12 clases · daycare + entrenamiento lunes a viernes · aparta con $" + OFERTA.deposito + " antes de la apertura", price: OFERTA.precio, was: OFERTA.valor, pay: links(PAY.pre), deposit: true, depAmt: OFERTA.deposito, noDay: true, tipo: "preapertura", paquete: "intensivo", modalidad: "daycare" }];
   if (R.tab === "orlando") return [{ name: ORLANDO.titulo, sub: ORLANDO.fechas + " · 9 clases en Cypress Grove Park · aparta con $" + ORLANDO.deposito + " · la fecha se anuncia al llenarse el grupo", price: ORLANDO.precio, was: ORLANDO.valor, pay: links(PAY.orl), deposit: true, depAmt: ORLANDO.deposito, noDay: true, tipo: "orlando" }];
   if (R.tab === "hotel") return [
     { name: "Hotel · 1 noche", sub: "Incluye el daycare del día · Miembro $35 · Plus $33", price: 40, pay: null, deposit: true, tipo: "hotel" },
@@ -997,7 +997,7 @@ function ofertaCard() {
     <span class="ribbon">Solo antes de la apertura</span>
     <h3 class="d">${esc(OFERTA.titulo)}</h3>
     <span class="pr"><b>${money(OFERTA.precio)}</b><s>${money(OFERTA.valor)}</s></span>
-    <p>Paquete Intensivo de 14 clases con daycare incluido. Aparta tu espacio con un depósito de ${money(OFERTA.deposito)} antes de que abramos. Todos los planes de pago.</p>
+    <p>Paquete Intensivo de 12 clases con daycare incluido. Aparta tu espacio con un depósito de ${money(OFERTA.deposito)} antes de que abramos. Todos los planes de pago.</p>
     <span class="go">¡Quiero la oferta!</span></button></section>`;
 }
 
