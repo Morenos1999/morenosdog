@@ -350,6 +350,33 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
 .ofbtn{background:#231F20;color:#FFD76A;position:relative}
 .ofline{border-color:#231F20!important;color:#231F20!important;position:relative}
 .ofnote{color:#3A2016!important;margin-bottom:0!important;font-weight:600}
+/* Ofertas lado a lado: pre-apertura + hotel */
+.ofgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:stretch}
+.ofgrid .ofbox{display:flex;flex-direction:column;padding:1.8rem 1.4rem 1.5rem}
+.ofgrid .ofbox h2{font-size:clamp(1.7rem,3.4vw,2.3rem);max-width:none}
+.ofgrid .ofbox .row{margin-top:auto}
+.ofgrid .ofbig{font-size:7.5rem}
+.ofhot{color:#F4EEE9;border-color:#FFD76A;background:radial-gradient(110% 80% at 100% 0%,rgba(255,215,106,.32) 0%,rgba(255,215,106,0) 55%),linear-gradient(155deg,#2A6A72,#14373C 70%);box-shadow:0 18px 40px rgba(20,55,60,.35)}
+.ofhot h2{color:#FFFFFF}
+.ofhot h2 em{color:#FFD76A}
+.ofhot p{color:#E3ECEA}
+.ofhot .ofpr{color:#FFFFFF}
+.ofhot .ofpr span{color:#FFD76A}
+.ofhot .ofrib{background:#FFD76A;color:#14373C}
+.ofhot .ofbig{color:rgba(255,215,106,.13)}
+.ofhot .ofbtn{background:#FFD76A;color:#14373C}
+.ofhot .ofline{border-color:#FFD76A!important;color:#FFD76A!important}
+.ofhot .ofnote{color:#C9D8D6!important}
+.ofcupo{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;border:1px dashed rgba(255,215,106,.7);border-radius:999px;padding:.3rem .8rem;font-weight:800;font-size:.85rem;color:#FFD76A;margin:.2rem 0 .3rem}
+.ofhot ul{position:relative;list-style:none;padding:0;margin:.2rem 0 1rem;display:grid;gap:.35rem;font-weight:600;color:#E3ECEA}
+.ofhot li::before{content:"🐾";margin-right:.5rem}
+@media(max-width:760px){
+ .ofgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.25rem;padding:0 1.25rem .6rem;scrollbar-width:none}
+ .ofgrid::-webkit-scrollbar{display:none}
+ .ofgrid .ofbox{flex:0 0 86%;scroll-snap-align:center}
+ .ofhint{display:block!important}
+}
+.ofhint{display:none;text-align:center;color:var(--muted);font-size:.85rem;font-weight:600;margin-top:.4rem}
 .appsec{display:grid;gap:2rem;grid-template-columns:1fr auto;align-items:center}
 @media(max-width:700px){.appsec{grid-template-columns:1fr}.qrbox{justify-self:center}}
 .appsteps{color:var(--muted);padding-left:1.2rem;margin:1.4rem 0 0;line-height:1.6}
@@ -386,7 +413,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
   </div>
 </div></div>
 
-<section id="oferta" class="ofsec"><div class="wrap"><div class="ofbox">
+<section id="oferta" class="ofsec"><div class="wrap"><div class="ofgrid"><div class="ofbox">
   <span class="ofbig" aria-hidden="true">$800</span>
   <span class="ofrib">Oferta de pre-apertura · Puerto Rico</span>
   <h2>Intensivo + Daycare por <em>$800</em></h2>
@@ -394,7 +421,25 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
   <p>El Paquete Intensivo de 12 clases con daycare incluido: tu perro entrena durante el día de lunes a viernes y al final te damos 2 clases para que aprendas a manejarlo. <b>Solo para quien aparte su espacio con un depósito de $200 antes de la apertura</b> de Moreno's Dog Training. El balance se paga antes de la mitad del paquete con tarjeta, Klarna, ATH Móvil, efectivo o cheque.</p>
   <div class="row"><a class="btn ofbtn" href="app/#oferta">Cómprala en la app</a><a class="btn line ofline" id="ofdep" href="#" target="_blank" rel="noopener">Apartar con $200 aquí</a></div>
   <p class="note ofnote">Antes de pagar firmas el contrato del paquete. El depósito no se devuelve si cancelas tú; solo se devuelve si Moreno's cancela o mueve la fecha.</p>
-</div></div></section>
+</div>
+<div class="ofbox ofhot">
+  <span class="ofbig" aria-hidden="true">$40</span>
+  <span class="ofrib">Oferta de apertura · Hotel sin jaulas</span>
+  <h2>Separa tu fecha y te regalamos <em>1 día de daycare</em></h2>
+  <p class="ofpr">$40 la noche <span>· daycare incluido</span></p>
+  <span class="ofcupo">Solo para los primeros 20 que separen</span>
+  <ul>
+    <li>Sin jaulas: solo 6 perritos por noche</li>
+    <li>Abrimos el 15 de enero de 2027</li>
+    <li>Evaluación gratis antes de la primera noche</li>
+    <li>Tu día de daycare gratis va por la casa</li>
+  </ul>
+  <div class="row"><a class="btn ofbtn" href="app/#hotel">Separa en la app</a><a class="btn line ofline" id="ofhot" href="#" target="_blank" rel="noopener">Separar por WhatsApp</a></div>
+  <p class="note ofnote">Separas con el 50% y el resto lo pagas al dejar a tu perrito. Si tu perrito no pasa la evaluación, te devolvemos el depósito.</p>
+</div>
+</div>
+<p class="ofhint" aria-hidden="true">Desliza para ver las dos ofertas →</p>
+</div></section>
 
 
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span><span>Daycare</span><span>Clases grupales</span><span>Paquetes de entrenamiento</span><span>Entrenamiento Intensivo</span><span>Guaynabo, Puerto Rico</span><span>Orlando, FL</span></div></div>
@@ -653,6 +698,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
  tag();window.__tag=tag;
 }
 // Oferta de pre-apertura
+(function(){const a=$("#ofhot");if(a)a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero separar fecha en el Hotel sin jaulas con la oferta de apertura (1 día de daycare gratis). Fechas: ");})();
 (function(){const a=$("#ofdep");if(PAY.pre[1]){a.href=PAY.pre[1];}else{a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero apartar la oferta de pre-apertura: Intensivo + Daycare por $800 con depósito de $200.");a.textContent="Apartar por WhatsApp";}})();
 // Contrato antes de cualquier pago: cada enlace de Stripe abre primero el contrato del servicio
 function ctInfo(h){

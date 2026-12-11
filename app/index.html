@@ -210,6 +210,22 @@ button.cmd{text-align:left;color:var(--ink);font:inherit;min-height:84px}
 .oferta .pr s{font-size:18px;font-weight:700;color:#5A2A14}
 .oferta p{margin:0;font-size:14px;font-weight:600;color:#3A2016;line-height:1.45}
 .oferta .go{min-height:50px;border-radius:16px;background:var(--dark);color:var(--gold);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ofpair{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.ofpair::-webkit-scrollbar{display:none}
+.ofpair .oferta{flex:0 0 86%;scroll-snap-align:center}
+@media(min-width:720px){.ofpair{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}.ofpair .oferta{flex:none}}
+.ofpair .oferta .go{margin-top:auto}
+.oferta.hot{color:#F4EEE9;background:radial-gradient(110% 80% at 100% 0%,rgba(255,215,106,.32) 0%,rgba(255,215,106,0) 55%),linear-gradient(155deg,#2A6A72,#14373C 70%);box-shadow:0 18px 40px rgba(10,30,33,.5)}
+.oferta.hot .ribbon{background:var(--gold);color:#14373C}
+.oferta.hot h3 em{font-style:normal;color:var(--gold)}
+.oferta.hot .pr b{color:#fff}
+.oferta.hot .pr span{font-weight:800;color:var(--gold)}
+.oferta.hot p{color:#E3ECEA}
+.oferta.hot .cupo{align-self:flex-start;border:1px dashed rgba(255,215,106,.7);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--gold)}
+.oferta.hot .go{background:var(--gold);color:#14373C}
+.oferta.hot .big{color:rgba(255,215,106,.13)}
+.ofswipe{margin:0;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+@media(min-width:720px){.ofswipe{display:none}}
 .oferta .big{position:absolute;right:-8px;top:-18px;font-family:"Baloo 2";font-weight:800;font-size:110px;line-height:1;color:rgba(255,255,255,.14);pointer-events:none}
 .was{text-decoration:line-through;color:var(--muted);font-size:14px;margin-right:4px}
 .fs{display:flex;flex-direction:column;gap:12px;border:0;margin:0;padding:0}
@@ -604,7 +620,7 @@ V.reservar = () => {
     <p class="note">${MODS.find((m) => m[0] === R.mod)[2]}</p></section>` : ""}
   <section class="sec"><h2 class="d" style="font-size:22px">${titleFor}</h2>
     ${opts.map((x, i) => `<button type="button" class="opt" data-opt="${i}" aria-pressed="${i === R.opt}"><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">${x.was ? `<span class="was">${money(x.was)}</span>` : ""}<span class="price">${money(x.price)}</span></span></button>`).join("")}
-    ${R.tab === "hotel" ? '<p class="note">Sin jaulas · solo 6 espacios por noche. Los Internados incluyen entrenamiento diario, hotel, daycare, fotos y videos, baño al salir, certificado y una clase final contigo. Evaluación GRATIS antes de la primera noche (si no pasa, te devolvemos el depósito). Requisitos: vacunas al día, mínimo 4 meses, sin pulgas ni garrapatas y no se aceptan hembras en celo.</p>' : ""}
+    ${R.tab === "hotel" && HOTEL_OFERTA.on ? '<p class="note" style="color:var(--gold);font-weight:800">🎁 Oferta de apertura: los primeros 20 que separen reciben 1 día de daycare gratis.</p>' : ""}${R.tab === "hotel" ? '<p class="note">Sin jaulas · solo 6 espacios por noche. Los Internados incluyen entrenamiento diario, hotel, daycare, fotos y videos, baño al salir, certificado y una clase final contigo. Evaluación GRATIS antes de la primera noche (si no pasa, te devolvemos el depósito). Requisitos: vacunas al día, mínimo 4 meses, sin pulgas ni garrapatas y no se aceptan hembras en celo.</p>' : ""}
     ${R.tab === "train" ? '<p class="note">Los mismos 5 comandos en los tres paquetes: ven, siéntate, échate, caminar sin halar y quieto. Lo que cambia es dónde y con cuántas distracciones los obedece.</p>' : ""}
   </section>
   ${R.tab === "oferta" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona la oferta?</b><p class="note" style="margin-top:6px">El Paquete Intensivo en daycare vale ${money(OFERTA.valor)}. Si apartas tu espacio con un depósito de ${money(OFERTA.deposito)} <b style="color:var(--ink)">antes de la apertura</b> de Moreno's, te lo dejamos en ${money(OFERTA.precio)}. El balance de ${money(OFERTA.precio - OFERTA.deposito)} lo pagas antes de la mitad del paquete, con tarjeta, Klarna, ATH Móvil, efectivo o cheque. Cuando abramos coordinamos contigo el día de comienzo.</p></div></section>` : R.tab === "orlando" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">En Cypress Grove Park: 9 clases, una por día durante 9 días seguidos. La fecha se anuncia cuando se llena el grupo. Aprende sit, down, stay y heel más entrenamiento para hacer sus necesidades, con práctica en Vineland Premium Outlets. Vale ${money(ORLANDO.valor)}; te lo dejamos en ${money(ORLANDO.precio)}. Aparta con ${money(ORLANDO.deposito)} y paga el resto antes de la mitad del programa, con tarjeta, Klarna, Afterpay, ATH Móvil, efectivo o cheque. Si nosotros movemos la fecha, escoges entre la devolución del depósito o la nueva fecha.</p></div></section>` : isGroup() ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">Te apuntamos en la lista y, cuando se llenan los cupos (6 a 10 perros), fijamos el sábado y te avisamos por WhatsApp. Es para perros que ya saben algunos comandos.</p></div></section>` : `
@@ -991,8 +1007,24 @@ function installSheet() {
       <p class="note">Si abriste este enlace desde Instagram, WhatsApp o Facebook, primero escoge <b style="color:var(--ink)">Abrir en Chrome</b>.</p>`}
     <button class="btn block" data-close>Entendido</button>`);
 }
+const HOTEL_OFERTA = { on: true, cupos: 20 };
+function hotelOfertaBtn() {
+  return `<button class="oferta hot" data-go="hotel"><span class="big" aria-hidden="true">$40</span>
+    <span class="ribbon">Apertura · Hotel sin jaulas</span>
+    <h3 class="d">Separa y te regalamos <em>1 día de daycare</em></h3>
+    <span class="pr"><b>$40</b><span>la noche · daycare incluido</span></span>
+    <span class="cupo">Solo los primeros ${HOTEL_OFERTA.cupos} que separen</span>
+    <p>Sin jaulas, solo 6 perritos por noche. Abrimos el 15 de enero. Separas con el 50% y la evaluación es gratis.</p>
+    <span class="go">¡Separar mi fecha!</span></button>`;
+}
 function ofertaCard() {
-  if (!OFERTA.on) return "";
+  if (!OFERTA.on) return HOTEL_OFERTA.on ? `<section class="sec">${hotelOfertaBtn()}</section>` : "";
+  if (HOTEL_OFERTA.on) return `<section class="sec"><div class="ofpair"><button class="oferta" data-go="oferta"><span class="big" aria-hidden="true">$${OFERTA.precio}</span>
+    <span class="ribbon">Solo antes de la apertura</span>
+    <h3 class="d">${esc(OFERTA.titulo)}</h3>
+    <span class="pr"><b>${money(OFERTA.precio)}</b><s>${money(OFERTA.valor)}</s></span>
+    <p>Paquete Intensivo de 12 clases con daycare incluido. Aparta tu espacio con un depósito de ${money(OFERTA.deposito)} antes de que abramos. Todos los planes de pago.</p>
+    <span class="go">¡Quiero la oferta!</span></button>${hotelOfertaBtn()}</div><p class="ofswipe">Desliza para ver las dos ofertas →</p></section>`;
   return `<section class="sec"><button class="oferta" data-go="oferta"><span class="big" aria-hidden="true">$${OFERTA.precio}</span>
     <span class="ribbon">Solo antes de la apertura</span>
     <h3 class="d">${esc(OFERTA.titulo)}</h3>
@@ -1072,7 +1104,7 @@ function render(keep) {
 let SPECIAL = false;
 function specialHash() {
   const h = location.hash.replace("#", "");
-  if (h === "oferta" || h === "orlando" || h === "instalar") SPECIAL = true;
+  if (h === "oferta" || h === "orlando" || h === "hotel" || h === "instalar") SPECIAL = true;
   if (h === "orlando") { R.tab = ORLANDO.on ? "orlando" : "train"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
   if (h === "hotel") { R.tab = "hotel"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
   if (h === "oferta") { R.tab = OFERTA.on ? "oferta" : "train"; R.opt = 0; R.plan = "dep"; history.replaceState(null, "", location.pathname + "#reservar"); }
