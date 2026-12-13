@@ -646,7 +646,7 @@ V.perro = () => {
   const vs = vacStatus(dog), pr = A.progress[dog.id] || {}, rep = A.reports[dog.id];
   const notes = A.notes.filter((n) => n.dog_id === dog.id);
   const res = A.bookings.filter((b) => b.dog_id === dog.id || (!b.dog_id && A.dogs.length === 1));
-  const anyTrain = res.some((b) => b.servicio === "train") || Object.keys(pr).length;
+  const anyTrain = res.some((b) => ["train", "oferta", "orlando", "internado"].includes(b.servicio)) || Object.keys(pr).length;
   return `
   <section class="hero">
     ${paw("right:-30px;bottom:-40px;transform:rotate(-14deg);opacity:.2", 150)}
@@ -662,9 +662,10 @@ V.perro = () => {
   </section>
   ${rep ? `<section class="sec"><h2 class="d" style="font-size:22px">Hoy en el daycare</h2><div class="statgrid">
     <div class="stat"><small>LLEGÓ</small><b>${esc(rep.llegada || "—")}</b></div><div class="stat"><small>COMIÓ</small><b>${esc(rep.comio || "—")}</b></div><div class="stat"><small>ÁNIMO</small><b>${esc(rep.animo || "—")}</b></div></div></section>` : ""}
-  ${anyTrain ? `<section class="sec"><h2 class="d" style="font-size:22px">Sus comandos</h2>
+  <section class="sec"><h2 class="d" style="font-size:22px">Sus comandos</h2>
+    ${(() => { const v = CMDS.map((c) => pr[c[0]] || "pendiente"), dm = v.filter((x) => x === "dominado").length, pc = v.filter((x) => x === "practicando").length, pct = Math.round(((dm + pc * 0.5) / CMDS.length) * 100); return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:18px">Nivel de ${esc(dog.nombre)}</b><b class="d" style="font-size:18px;color:var(--gold)">${dm} de ${CMDS.length} dominados</b></div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:6px"></div></div></div>`; })()}
     <div class="grid2">${CMDS.map((c) => { const s = CMD_ST[pr[c[0]] || "pendiente"]; return `<div class="cmd ${s[0]}"><span class="st">${s[1]}</span><b>${c[0]}</b><span>${c[1]}</span></div>`; }).join("")}</div>
-    <p class="note">Hector actualiza los comandos después de cada clase.</p></section>` : ""}
+    <p class="note">${anyTrain ? "Hector actualiza los comandos después de cada clase." : "Cuando empiece su entrenamiento, aquí vas a ver el nivel de cada comando. Hector lo actualiza después de cada clase."}</p></section>
   <section class="sec"><h2 class="d" style="font-size:22px">Notas de Hector</h2>
     ${notes.length ? notes.slice(0, 6).map((n) => `<div class="bubble"><div class="who">H</div><div class="txt"><small>${when(n.created_at)}</small><span>${esc(n.texto)}</span></div></div>`).join("") : `<div class="card"><p class="note">Aquí vas a ver lo que Hector escribe después de cada clase o día de daycare.</p></div>`}
   </section>
