@@ -112,6 +112,14 @@ h2{font-weight:700;letter-spacing:-.02em;font-size:clamp(2rem,5vw,3rem)}
 .btn{padding:.95rem 1.7rem;box-shadow:0 6px 18px rgba(222,106,62,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(222,106,62,.45)}
 .btn.line,.btn.sm.line{box-shadow:none}
+.xtra{margin-top:2.2rem}
+.xtra h3.xh{font-size:1.45rem;margin:0 0 .3rem}
+.xtra .xp{margin:0 0 .9rem}
+.ttab{width:100%;border-collapse:collapse;margin:.4rem 0 1rem;font-size:.94rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ttab th,.ttab td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line)}
+.ttab th{background:var(--soft);font-size:.85rem}
+.xtra .old{text-decoration:line-through;color:var(--muted);font-size:.9rem;margin-left:.3rem}
+
 nav{padding:1.4rem 0}
 nav .links{gap:.4rem}
 nav .links a{padding:.45rem .85rem;border-radius:999px;transition:background .15s}
@@ -395,7 +403,7 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
 <header class="bar" id="bar"><div class="wrap">
   <nav>
     <a class="logo" href="#">Moreno's<small>Dog Training and More</small></a>
-    <div class="links"><a href="#oferta">Oferta</a><a href="#servicios">Servicios</a><a href="#membresias">Membresías</a><a href="#reservar">Reservar</a><a href="#app">App</a><a href="#pagos">Pagos</a></div>
+    <div class="links"><a href="#oferta">Oferta</a><a href="#servicios">Servicios</a><a href="#temporadas">Temporadas 2027</a><a href="#academia">Academia</a><a href="#membresias">Membresías</a><a href="#reservar">Reservar</a><a href="#app">App</a><a href="#pagos">Pagos</a></div>
     <a class="btn sm navbtn" href="#reservar">Reservar</a>
     <button class="menubtn" id="menubtn" aria-label="Menú" aria-expanded="false">☰</button>
   </nav>
@@ -464,6 +472,37 @@ body.orl-mode #membresias,body.orl-mode #tienda,body.orl-mode #reglas,body.orl-m
   <div class="grid" id="svc"></div>
   <div class="pk" id="pk" hidden></div>
   <p class="note" id="offer" style="margin-top:1rem"></p>
+
+  <div class="xtra" id="temporadas">
+    <h3 class="xh">Temporadas 2027: tu perro entrena mientras tú viajas</h3>
+    <p class="xp">Hotel sin jaulas e Internado (entrenamiento + hotel) en los feriados de 2027. Solo 6 espacios por fecha. <b>Precio Fundador:</b> si reservas antes del 31 de enero de 2027 pagas el precio regular, sin el cargo de feriado. Después aplica el precio de temporada.</p>
+    <table class="ttab"><thead><tr><th>Temporada 2027</th><th>Fechas</th><th>Mínimo</th></tr></thead><tbody>
+      <tr><td>San Valentín + Día de los Presidentes</td><td>12 al 15 de febrero</td><td>3 noches</td></tr>
+      <tr><td>Semana Santa</td><td>20 al 28 de marzo</td><td>4 noches</td></tr>
+      <tr><td>Memorial Day</td><td>28 al 31 de mayo</td><td>3 noches</td></tr>
+      <tr><td>Verano</td><td>1 de junio al 15 de agosto</td><td>5 noches</td></tr>
+      <tr><td>4 de Julio</td><td>2 al 5 de julio</td><td>3 noches</td></tr>
+      <tr><td>Labor Day</td><td>3 al 6 de septiembre</td><td>3 noches</td></tr>
+      <tr><td>Halloween</td><td>29 al 31 de octubre</td><td>2 noches</td></tr>
+      <tr><td>Thanksgiving</td><td>24 al 28 de noviembre</td><td>4 noches</td></tr>
+      <tr><td>Navidad y Reyes</td><td>18 de diciembre al 6 de enero de 2028</td><td>5 noches</td></tr>
+    </tbody></table>
+    <div class="grid">
+      <div class="card"><h3>Hotel de temporada</h3><p>Duerme sin jaulas y de día juega en el daycare.</p><div class="price">$40 <small>/ noche · Precio Fundador</small><span class="old">$50</span></div><p class="note">Separa con $100; el resto al dejar a tu perrito.</p><a class="btn sm" href="https://buy.stripe.com/3cIaEYcYX5WO47Q5lvfAc1D" target="_blank" rel="noopener">Separar con $100</a></div>
+      <div class="card"><h3>Básico Internado de temporada</h3><p>8 clases · 7 noches. Tú te vas de viaje y tu perro regresa educado.</p><div class="price">$899 <small>Precio Fundador</small><span class="old">$999</span></div><p class="note">Separa con $200; el resto al dejar a tu perrito.</p><a class="btn sm" href="https://buy.stripe.com/fZu4gAcYXfxo9sa15ffAc1E#basico" target="_blank" rel="noopener">Separar con $200</a></div>
+      <div class="card"><h3>Intensivo Internado de temporada</h3><p>12 clases · 11 noches. Obedece en cualquier lugar.</p><div class="price">$1,299 <small>Precio Fundador</small><span class="old">$1,449</span></div><p class="note">Separa con $200; el resto al dejar a tu perrito.</p><a class="btn sm" href="https://buy.stripe.com/fZu4gAcYXfxo9sa15ffAc1E#intensivo" target="_blank" rel="noopener">Separar con $200</a></div>
+      <div class="card"><h3>Certificado de regalo</h3><p>Regálale vacaciones con entrenamiento en Navidad o Reyes. Pagas $200 y vale $250 en hotel o internado durante 2027.</p><div class="price">$200 <small>vale $250</small></div><a class="btn sm" data-nc href="https://buy.stripe.com/eVqaEY2kj5WO5bU29jfAc1F" target="_blank" rel="noopener">Comprar certificado</a></div>
+    </div>
+    <p class="note" style="margin-top:.8rem">Al separar firmas el contrato. El depósito solo se devuelve si Moreno's cancela o mueve la fecha, o si tu perro no pasa la evaluación gratis antes de su primera noche.</p>
+  </div>
+  <div class="xtra" id="academia">
+    <h3 class="xh">Academia Moreno's: hazte entrenador de perros</h3>
+    <p class="xp">Convierte tu amor por los perros en tu profesión. Los mejores graduados trabajan con nosotros.</p>
+    <div class="grid">
+      <div class="card"><h3>Curso Entrenador Moreno's</h3><p>8 semanas, martes y jueves de 8:00 am a 12:00 pm, con práctica real en el daycare y el hotel. Aprendes lenguaje y manejo canino, los 5 comandos, el método Moreno's para Básico, Intensivo e Internado, conducta, clases con dueños y servicio al cliente. Certificado de Entrenador Moreno's al graduar.</p><div class="price">$2,000 <small>/ curso</small></div><p class="note">Solo 8 cupos por grupo. Primer grupo: febrero de 2027. Mayores de 18 años. Separa con $300; el resto en 2 pagos o con Klarna.</p><a class="btn sm" data-nc href="https://buy.stripe.com/bJeeVe2kj1GydIq15ffAc1C" target="_blank" rel="noopener">Separar mi cupo con $300</a></div>
+      <div class="card"><h3>Beca Moreno's</h3><p>Si al graduarte te unes a nuestro equipo como entrenador y te quedas 6 meses, te devolvemos $600 de tu curso: $300 a los 3 meses y $300 a los 6 meses.</p><p class="note">Antes de separar hacemos una entrevista corta y un día de prueba con los perros.</p><a class="btn sm line" id="acwa" href="#" target="_blank" rel="noopener">Solicitar entrevista por WhatsApp</a></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="membresias"><div class="wrap">
@@ -700,6 +739,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
 // Oferta de pre-apertura
 (function(){const a=$("#ofhot");if(a)a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero separar fecha en el Hotel sin jaulas con la oferta de apertura (1 día de daycare gratis). Fechas: ");})();
 (function(){const a=$("#ofdep");if(PAY.pre[1]){a.href=PAY.pre[1];}else{a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quiero apartar la oferta de pre-apertura: Intensivo + Daycare por $800 con depósito de $200.");a.textContent="Apartar por WhatsApp";}})();
+(function(){const a=$("#acwa");if(a)a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, me interesa el curso Entrenador Moreno's de la Academia. Quiero solicitar la entrevista.");})();
 // Contrato antes de cualquier pago: cada enlace de Stripe abre primero el contrato del servicio
 function ctInfo(h){
  const same=(u)=>u&&h.split("?")[0]===u;
@@ -710,6 +750,9 @@ function ctInfo(h){
  if(same(PAY.plus))return{tipo:"membresia",titulo:"Membresía Miembro Plus",total:99,plan:"mensual"};
  if(same(PAY.pre[0]))return{tipo:"preapertura",titulo:"Oferta Pre-Apertura · Intensivo + Daycare",total:800,plan:"full",paquete:"intensivo",modalidad:"daycare"};
  if(same(PAY.pre[1]))return{tipo:"preapertura",titulo:"Oferta Pre-Apertura · Intensivo + Daycare",total:800,plan:"dep",deposito:200,paquete:"intensivo",modalidad:"daycare"};
+ const hb=h.split("#")[0].split("?")[0],hk=(h.split("#")[1]||"");
+ if(hb==="https://buy.stripe.com/3cIaEYcYX5WO47Q5lvfAc1D")return{tipo:"hotel",titulo:"Hotel sin jaulas · Temporada 2027 (Precio Fundador)",total:0,totalTexto:"$40 por noche (Precio Fundador), según las noches reservadas",balanceTexto:"las noches restantes",plan:"dep",deposito:100};
+ if(hb==="https://buy.stripe.com/fZu4gAcYXfxo9sa15ffAc1E")return hk==="intensivo"?{tipo:"internado",titulo:"Intensivo Internado · Temporada 2027 (Precio Fundador)",total:1299,plan:"dep",deposito:200,paquete:"intensivo"}:{tipo:"internado",titulo:"Básico Internado · Temporada 2027 (Precio Fundador)",total:899,plan:"dep",deposito:200,paquete:"basico"};
  if(same(ORLPAY.full))return{tipo:"orlando",titulo:"Orlando · Entrenamiento Intensivo",total:800,plan:"full"};
  if(same(ORLPAY.dep))return{tipo:"orlando",titulo:"Orlando · Entrenamiento Intensivo",total:800,plan:"dep",deposito:200};
  const NM={basico:"Básico",intensivo:"Intensivo"},MN={clases:"Con clases",daycare:"Daycare + entrenamiento",parque:"En parque",domicilio:"A domicilio"};
@@ -719,7 +762,7 @@ function ctInfo(h){
  return{tipo:"general",titulo:"Servicio de Moreno's Dog Training",total:0,plan:"full"};
 }
 document.addEventListener("click",async e=>{
- const a=e.target.closest('a[href*="buy.stripe.com"]');if(!a||!window.MDTContrato)return;
+ const a=e.target.closest('a[href*="buy.stripe.com"]');if(!a||!window.MDTContrato||a.hasAttribute("data-nc"))return;
  e.preventDefault();
  const o=ctInfo(a.href),ct=await MDTContrato.abrir(Object.assign(o,{origen:"web",cliente:{nombre:($("#bn")||{}).value||""},perro:($("#bd")||{}).value||""}));
  if(!ct)return;

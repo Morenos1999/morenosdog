@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const VERSION = "2026-12-v7";
+  const VERSION = "2026-12-v8";
   const SB_URL = "https://izxrwlfppyhmixzgtszi.supabase.co";
   const SB_KEY = "sb_publishable_zlagmwExxroomeqSBvWAWA_OT2nouon";
   const NEGOCIO = "Moreno's Dog Training and More";
@@ -40,7 +40,7 @@
       `El Cliente declara que es el dueño del perro${o.perro ? " " + o.perro : ""}, o que el dueño le autorizó a contratar este servicio, y que es mayor de 21 años o tiene capacidad legal para contratar.`
     ]]);
 
-    const serv = [`Servicio contratado: ${o.titulo}.`, `Precio total: ${money(o.total)}${o.tipo === "membresia" ? " al mes" : ""}.`];
+    const serv = [`Servicio contratado: ${o.titulo}.`, `Precio total: ${o.totalTexto || money(o.total)}${o.tipo === "membresia" ? " al mes" : ""}.`];
     if (o.tipo === "train" && p) {
       serv.push(`El paquete ${p.nombre} incluye ${p.clases} clases e incluye los mismos 5 comandos de todos los paquetes: ven, siéntate, échate, caminar sin halar y quieto. Lo que cambia entre paquetes es dónde y con cuántas distracciones el perro los obedece.`);
       if (o.modalidad === "daycare") serv.push(`Modalidad en daycare: el perro se queda en el daycare de lunes a viernes, entrena durante el día y el Cliente lo recoge en la tarde. Al final se incluyen 2 clases con el Cliente para que aprenda a manejar los comandos.`);
@@ -63,7 +63,7 @@
 
     const pago = [];
     const hot = o.tipo === "hotel" || o.tipo === "internado";
-    if (o.plan === "dep") pago.push(`El Cliente paga hoy un depósito de ${money(o.deposito)} para apartar su espacio. El balance de ${money(balance)} se paga ${hot ? "el día que el Cliente deja a su perro" : "antes de la mitad del " + (orl ? "programa" : "paquete")}. El perro se gradúa cuando el pago está completo.`);
+    if (o.plan === "dep") pago.push(`El Cliente paga hoy un depósito de ${money(o.deposito)} para apartar su espacio. El balance de ${o.balanceTexto || money(balance)} se paga ${hot ? "el día que el Cliente deja a su perro" : "antes de la mitad del " + (orl ? "programa" : "paquete")}. El perro se gradúa cuando el pago está completo.`);
     else if (o.tipo === "membresia") pago.push(`El Cliente autoriza el cobro de ${money(o.total)} cada mes al método de pago que use. Puede cancelar en cualquier momento antes del próximo cobro; lo ya cobrado del mes en curso no se reembolsa.`);
     else pago.push(`El Cliente paga ${money(pagoHoy)} para reservar el servicio.`);
     if (o.tipo !== "membresia") pago.push(
@@ -266,7 +266,7 @@
       el.innerHTML = `<div class="mdtc-p">
         <div class="mdtc-h"><div><b>Firma tu contrato</b><small>Antes de pagar, lee y firma el contrato de este servicio. Te toma un minuto.</small></div><button class="mdtc-x" type="button" aria-label="Cerrar" data-x>✕</button></div>
         <div class="mdtc-b">
-          <div class="mdtc-sum"><b>${esc(o.titulo)}</b><br>Total ${money(o.total)}${o.tipo === "membresia" ? " al mes" : ""}${o.plan === "dep" ? ` · Depósito hoy ${money(o.deposito)} (no reembolsable, salvo que Moreno's cancele o mueva la fecha)` : ""}</div>
+          <div class="mdtc-sum"><b>${esc(o.titulo)}</b><br>Total ${o.totalTexto || money(o.total)}${o.tipo === "membresia" ? " al mes" : ""}${o.plan === "dep" ? ` · Depósito hoy ${money(o.deposito)} (no reembolsable, salvo que Moreno's cancele o mueva la fecha)` : ""}</div>
           ${docHtml(o)}
           <form class="mdtc-f" novalidate>
             ${pide ? `<div><label class="t" for="mdtc-n">Tu nombre completo</label><input type="text" id="mdtc-n" autocomplete="name" value="${esc(o.cliente.nombre)}" maxlength="80"></div>
