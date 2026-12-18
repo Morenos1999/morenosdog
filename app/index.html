@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moreno's Dog Training</title>
-<meta name="description" content="Reserva daycare, entrenamiento y clases para tu perro, y paga desde tu teléfono.">
+<meta name="description" content="Reserva entrenamiento y clases para tu perro, y paga desde tu teléfono.">
 <meta name="theme-color" content="#0F2528">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -122,6 +122,7 @@ a{color:var(--peach)}
 .cmd{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#2A6A72,#1F5C63);border:1px solid rgba(255,255,255,.16)}
 .cmd b{font-family:"Baloo 2";font-weight:800;font-size:18px;line-height:1.05}
 .cmd span{font-size:12px;color:var(--soft)}
+.tile .sticker{color:#1B1B1B!important}
 /* Daycare */
 .stat{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .stat small{font-size:11px;font-weight:700;color:var(--muted)}
@@ -283,6 +284,8 @@ const PAY = {
   // Orlando diciembre: [pago completo $800, depósito $200].
   orl: ["https://buy.stripe.com/8x2fZie31fxodIqg09fAc1v", "https://buy.stripe.com/8x228s4sr70S1ZI01bfAc1w"]
 };
+/* APERTURA DEL LOCAL: mientras sea false, daycare, hotel e internado solo piden información (sin fechas ni pagos). */
+const LOCAL_ABIERTO = false;
 /* Orlando: la app es solo para clientes de Puerto Rico. Orlando se vende en la página web. */
 const ORLANDO = { on: false, titulo: "Orlando · Intensivo", fechas: "Fecha por anunciar", valor: 1000, precio: 800, deposito: 200 };
 /* Oferta de pre-apertura. Pon on: false para quitarla de la app. */
@@ -344,10 +347,8 @@ const today = () => iso(new Date());
 const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const nice = (s) => { const d = parse(s); return DOW[d.getDay()].charAt(0) + DOW[d.getDay()].slice(1).toLowerCase() + " " + d.getDate() + " " + MES[d.getMonth()]; };
 const when = (ts) => { const d = new Date(ts), t = d.toLocaleTimeString("es-PR", { hour: "numeric", minute: "2-digit" }); return iso(d) === today() ? "Hoy " + t : nice(iso(d)) + " · " + t; };
-const HOTEL_OPEN = "2027-01-15", INT_OPEN = "2027-01-18";
 function hotelDays(n, mondays) {
   const out = [], d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1);
-  const o = parse(mondays ? INT_OPEN : HOTEL_OPEN); if (d < o) d.setTime(o.getTime());
   while (out.length < n) { if (mondays ? d.getDay() === 1 : true) out.push(iso(d)); d.setDate(d.getDate() + 1); }
   return out;
 }
@@ -446,7 +447,7 @@ async function refresh() {
 }
 
 /* ---- Reservar ---- */
-const R = { tab: "daycare", opt: 0, mod: "clases", day: "", time: "", method: "stripe", plan: "full" };
+const R = { tab: "train", opt: 0, mod: "clases", day: "", time: "", method: "stripe", plan: "full" };
 const links = (a) => (a && a.some(Boolean) ? a : null);
 function options() {
   if (R.tab === "oferta") return [{ name: OFERTA.titulo, sub: "12 clases · daycare + entrenamiento lunes a viernes · aparta con $" + OFERTA.deposito + " antes de la apertura", price: OFERTA.precio, was: OFERTA.valor, pay: links(PAY.pre), deposit: true, depAmt: OFERTA.deposito, noDay: true, tipo: "preapertura", paquete: "intensivo", modalidad: "daycare" }];
@@ -474,6 +475,7 @@ function options() {
 }
 const depOf = (o) => o.depAmt || o.price / 2;
 const needsTime = () => R.tab === "clase" || (R.tab === "train" && R.mod !== "daycare");
+const isInfo = () => !LOCAL_ABIERTO && (R.tab === "daycare" || R.tab === "hotel" || (R.tab === "train" && R.mod === "daycare"));
 const isGroup = () => R.tab === "grupal";
 
 /* ---- Iconos ---- */
@@ -561,7 +563,7 @@ V.inicio = () => {
       ${A.user ? `<a class="avatar" href="#perro" aria-label="Mi perro">${dog && dog.foto_url ? `<img src="${esc(dog.foto_url)}" alt="">` : esc((dn || name || "M").charAt(0).toUpperCase())}</a>` : `<button class="avatar" data-act="login" aria-label="Entrar" style="font-size:13px;font-family:inherit">Entrar</button>`}</div>
     <div style="position:relative">
       <h1 class="d">¡Wepa${name ? `, <em>${name}</em>` : ""}!</h1>
-      <p style="margin-top:8px">${dn ? dn + " te está esperando con la cola en alto." : "Daycare, entrenamiento y clases para tu perro en Guaynabo."}</p>
+      <p style="margin-top:8px">${dn ? dn + " te está esperando con la cola en alto." : "Entrenamiento y clases para tu perro en Guaynabo."}</p>
     </div>
   </section>
   ${ticket}
@@ -576,12 +578,12 @@ V.inicio = () => {
     <span class="eyebrow">Servicios</span>
     <h2 class="d" style="margin-top:-6px">¿Qué hacemos hoy?</h2>
     <div class="grid2">
-      <button class="tile t-orange" data-go="hotel" style="grid-column:1/-1"><span class="sticker">¡Nuevo!</span>${ic("home")}<div><b>Hotel sin jaulas</b><span>Abre el 15 de enero · $40 la noche · Internado desde $849</span></div></button>
-      <button class="tile t-teal" data-go="daycare"><span class="sticker">¡$25 apertura!</span>${ic("home")}<div><b>Daycare</b><span>Desde $18</span></div></button>
+      <button class="tile t-orange" data-go="hotel" style="grid-column:1/-1"><span class="sticker">Muy pronto</span>${ic("home")}<div><b>Hotel sin jaulas</b><span>Temporadas festivas y verano · pide información</span></div></button>
+      <button class="tile t-teal" data-go="daycare"><span class="sticker">Muy pronto</span>${ic("home")}<div><b>Daycare</b><span>Pide información</span></div></button>
       <button class="tile t-orange" data-go="train">${ic("train")}<div><b>Entrenamiento</b><span>Desde $600</span></div></button>
       <button class="tile t-glass" data-go="grupal">${ic("group")}<div><b>Clase grupal</b><span>Sábados · $60</span></div></button>
       <button class="tile t-gold" data-go="clase">${ic("chat")}<div><b>Consulta</b><span>Conducta · $65</span></div></button>
-      <a class="tile t-orange" href="../#temporadas" style="grid-column:1/-1;text-decoration:none"><span class="sticker">Precio Fundador</span>${ic("home")}<div><b>Temporadas 2027</b><span>Hotel e internado en los feriados · 6 espacios por fecha</span></div></a>
+      <a class="tile t-orange" href="../#temporadas" style="grid-column:1/-1;text-decoration:none"><span class="sticker">Muy pronto</span>${ic("home")}<div><b>Temporadas del hotel</b><span>Navidad, Semana Santa, verano y más · fechas por anunciar</span></div></a>
       <a class="tile t-teal" href="../#academia" style="grid-column:1/-1;text-decoration:none"><span class="sticker">Febrero 2027</span>${ic("train")}<div><b>Academia Moreno's</b><span>Hazte entrenador · $2,000 · Beca de $600</span></div></a>
     </div>
   </section>
@@ -608,7 +610,7 @@ V.reservar = () => {
   if (!hasStripe && R.method === "stripe") R.method = "ath";
   if (!o.deposit) R.plan = "full";
   const amount = R.plan === "dep" ? depOf(o) : o.price;
-  const titleFor = { hotel: "Hotel sin jaulas · abre el 15 de enero", oferta: "Oferta de pre-apertura", orlando: "Orlando · Intensivo", daycare: "Elige el plan", train: "Elige el paquete", clase: "Elige la clase", grupal: "Clase grupal" }[R.tab];
+  const titleFor = { hotel: "Hotel sin jaulas · muy pronto", oferta: "Oferta de pre-apertura", orlando: "Orlando · Intensivo", daycare: LOCAL_ABIERTO ? "Elige el plan" : "Daycare · muy pronto", train: "Elige el paquete", clase: "Elige la clase", grupal: "Clase grupal" }[R.tab];
   return `
   <section class="hero">
     ${paw("right:-20px;top:24px;transform:rotate(18deg);opacity:.22", 130)}
@@ -622,9 +624,13 @@ V.reservar = () => {
     <p class="note">${MODS.find((m) => m[0] === R.mod)[2]}</p></section>` : ""}
   <section class="sec"><h2 class="d" style="font-size:22px">${titleFor}</h2>
     ${opts.map((x, i) => `<button type="button" class="opt" data-opt="${i}" aria-pressed="${i === R.opt}"><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">${x.was ? `<span class="was">${money(x.was)}</span>` : ""}<span class="price">${money(x.price)}</span></span></button>`).join("")}
-    ${R.tab === "hotel" && HOTEL_OFERTA.on ? '<p class="note" style="color:var(--gold);font-weight:800">🎁 Oferta de apertura: los primeros 20 que separen reciben 1 día de daycare gratis.</p>' : ""}${R.tab === "hotel" ? '<p class="note">Sin jaulas · solo 6 espacios por noche. Los Internados incluyen entrenamiento diario, hotel, daycare, fotos y videos, baño al salir, certificado y una clase final contigo. Evaluación GRATIS antes de la primera noche (si no pasa, te devolvemos el depósito). Requisitos: vacunas al día, mínimo 4 meses, sin pulgas ni garrapatas y no se aceptan hembras en celo.</p>' : ""}
+    ${R.tab === "hotel" && LOCAL_ABIERTO && HOTEL_OFERTA.on ? '<p class="note" style="color:var(--gold);font-weight:800">🎁 Oferta de apertura: los primeros 20 que separen reciben 1 día de daycare gratis.</p>' : ""}${R.tab === "hotel" ? '<p class="note">Solo en temporadas festivas y verano. Sin jaulas · 6 espacios por noche. Los Internados incluyen entrenamiento diario, hotel, daycare, fotos y videos, baño al salir, certificado y una clase final contigo. Evaluación GRATIS antes de la primera noche. Requisitos: vacunas al día, mínimo 4 meses, sin pulgas ni garrapatas y no se aceptan hembras en celo.</p>' : ""}
     ${R.tab === "train" ? '<p class="note">Los mismos 5 comandos en los tres paquetes: ven, siéntate, échate, caminar sin halar y quieto. Lo que cambia es dónde y con cuántas distracciones los obedece.</p>' : ""}
   </section>
+  ${isInfo() ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">Todavía no estamos tomando reservas</b><p class="note" style="margin-top:6px">${R.tab === "hotel" ? "El hotel abre solo en temporadas festivas y en verano: Navidad, San Valentín, Semana Santa, 4 de julio, Thanksgiving y más. Las fechas se anuncian cuando tengamos la fecha de apertura." : "Este servicio empieza cuando abra el local y la fecha está por anunciarse."} Pide información y te avisamos por WhatsApp.</p></div></section>
+  <div style="height:90px"></div>
+  <div class="paybar"><div><small>Muy pronto</small><b>${money(o.price)}</b></div>
+    <a class="btn" href="${waLink("Hola Moreno's, quiero información de: " + (R.tab === "train" ? "Paquete " + o.name + " con daycare" : R.tab === "daycare" ? "Daycare · " + o.name : o.name) + (R.tab === "hotel" ? ". Temporada que me interesa: " : ". Avísenme cuando tengan la fecha de apertura."))}" target="_blank" rel="noopener">Pedir información</a></div>` : `
   ${R.tab === "oferta" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona la oferta?</b><p class="note" style="margin-top:6px">El Paquete Intensivo en daycare vale ${money(OFERTA.valor)}. Si apartas tu espacio con un depósito de ${money(OFERTA.deposito)} <b style="color:var(--ink)">antes de la apertura</b> de Moreno's, te lo dejamos en ${money(OFERTA.precio)}. El balance de ${money(OFERTA.precio - OFERTA.deposito)} lo pagas antes de la mitad del paquete, con tarjeta, Klarna, ATH Móvil, efectivo o cheque. Cuando abramos coordinamos contigo el día de comienzo.</p></div></section>` : R.tab === "orlando" ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">En Cypress Grove Park: 9 clases, una por día durante 9 días seguidos. La fecha se anuncia cuando se llena el grupo. Aprende sit, down, stay y heel más entrenamiento para hacer sus necesidades, con práctica en Vineland Premium Outlets. Vale ${money(ORLANDO.valor)}; te lo dejamos en ${money(ORLANDO.precio)}. Aparta con ${money(ORLANDO.deposito)} y paga el resto antes de la mitad del programa, con tarjeta, Klarna, Afterpay, ATH Móvil, efectivo o cheque. Si nosotros movemos la fecha, escoges entre la devolución del depósito o la nueva fecha.</p></div></section>` : isGroup() ? `<section class="sec"><div class="card"><b class="d" style="font-size:19px">¿Cómo funciona?</b><p class="note" style="margin-top:6px">Te apuntamos en la lista y, cuando se llenan los cupos (6 a 10 perros), fijamos el sábado y te avisamos por WhatsApp. Es para perros que ya saben algunos comandos.</p></div></section>` : `
   ${o.noDay ? "" : `<section class="sec"><h2 class="d" style="font-size:22px">${R.tab === "clase" ? "¿Qué día?" : R.tab === "hotel" ? "¿Qué día lo traes?" : "¿Qué día empezamos?"}</h2>
     <div class="days" role="group" aria-label="Día">${days.map((d) => { const x = parse(d); return `<button type="button" class="day" data-day="${d}" aria-pressed="${R.day === d}" aria-label="${nice(d)}"><small>${DOW[x.getDay()]}</small><b>${x.getDate()}</b></button>`; }).join("")}</div>
@@ -637,7 +643,7 @@ V.reservar = () => {
   </section>
   <div style="height:90px"></div>
   <div class="paybar"><div><small>${R.plan === "dep" ? "Pagas hoy" : "Total"}</small><b>${money(amount)}</b></div>
-    <button type="button" class="btn" id="confirm">${isGroup() ? "¡Apúntame!" : R.tab === "oferta" || R.tab === "orlando" ? "¡Quiero mi espacio!" : "¡Reservar!"}</button></div>`;
+    <button type="button" class="btn" id="confirm">${isGroup() ? "¡Apúntame!" : R.tab === "oferta" || R.tab === "orlando" ? "¡Quiero mi espacio!" : "¡Reservar!"}</button></div>`}`;
 };
 
 V.perro = () => {
@@ -825,8 +831,8 @@ V.daycare = () => {
   <section class="sec"><h2 class="d" style="font-size:22px">Reglas del daycare</h2>
     <div class="card" style="padding:4px 16px">${RULES.map((r) => `<div class="rule"><span class="ic">${CHECK}</span><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join("")}</div>
   </section>
-  <section class="sec"><button class="btn block" data-go="daycare">Reservar daycare</button>
-    <a class="btn wa block" href="${waLink("Hola, quiero saber si hay espacio en el daycare.")}" target="_blank" rel="noopener">${ic("wa", 20)} Pregunta por espacio</a></section>`;
+  <section class="sec"><button class="btn block" data-go="daycare">${LOCAL_ABIERTO ? "Reservar daycare" : "Ver precios y pedir información"}</button>
+    <a class="btn wa block" href="${waLink("Hola, quiero información del daycare. ¿Cuándo abren?")}" target="_blank" rel="noopener">${ic("wa", 20)} Pregunta por el daycare</a></section>`;
 };
 
 V.membresia = () => `
@@ -1013,12 +1019,12 @@ function installSheet() {
 const HOTEL_OFERTA = { on: true, cupos: 20 };
 function hotelOfertaBtn() {
   return `<button class="oferta hot" data-go="hotel"><span class="big" aria-hidden="true">$40</span>
-    <span class="ribbon">Apertura · Hotel sin jaulas</span>
-    <h3 class="d">Separa y te regalamos <em>1 día de daycare</em></h3>
+    <span class="ribbon">Muy pronto · Hotel sin jaulas</span>
+    <h3 class="d">Tu perro de vacaciones <em>mientras tú viajas</em></h3>
     <span class="pr"><b>$40</b><span>la noche · daycare incluido</span></span>
-    <span class="cupo">Solo los primeros ${HOTEL_OFERTA.cupos} que separen</span>
-    <p>Sin jaulas, solo 6 perritos por noche. Abrimos el 15 de enero. Separas con el 50% y la evaluación es gratis.</p>
-    <span class="go">¡Separar mi fecha!</span></button>`;
+    <span class="cupo">Solo en temporadas festivas y verano</span>
+    <p>Sin jaulas, solo 6 perritos por noche. Las fechas se anuncian cuando tengamos la fecha de apertura.</p>
+    <span class="go">Pedir información</span></button>`;
 }
 function ofertaCard() {
   if (!OFERTA.on) return HOTEL_OFERTA.on ? `<section class="sec">${hotelOfertaBtn()}</section>` : "";
@@ -1394,6 +1400,7 @@ async function adminCmd(name) {
 
 /* ---- Reservar: confirmar ---- */
 async function confirmBooking() {
+  if (isInfo()) return;
   const o = options()[R.opt];
   if (!isGroup() && !o.noDay && !R.day) return toast("Escoge el día");
   if (needsTime() && !R.time) return toast("Escoge la hora");
@@ -1502,7 +1509,7 @@ function toast(m) {
     openSheet(`
       <img src="assets/logo-dog.png" alt="" width="64" height="62" style="align-self:flex-start">
       <h3 class="d">¡Bienvenido a Moreno's!</h3>
-      <p class="note" style="font-size:15px">Daycare, entrenamiento y clases para tu perro. Reserva, paga y mira cómo le va, todo desde aquí.</p>
+      <p class="note" style="font-size:15px">Entrenamiento y clases para tu perro. Reserva, paga y mira cómo le va, todo desde aquí.</p>
       <button class="btn block" data-act="signup">Crear mi cuenta</button>
       <button class="btn ghost block" data-act="login">Ya tengo cuenta</button>
       <button class="linkbtn" data-close style="text-align:center">Mirar primero</button>`);
